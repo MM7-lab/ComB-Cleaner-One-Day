@@ -74,7 +74,7 @@ Palette: orange #FF8A1F, navy #1F3262, coral #F2937C, mint #8ED1BD, warm yellow 
 Repaint this character sheet as warm watercolor children's picture-book characters with thin dark-navy outlines, matching the style of the attached approved background.
 Keep the 4 columns x 2 rows layout. Each figure stays in its own cell at the same position, size, pose and facing direction as the reference, with nothing crossing into the next cell.
 The cleaner in the straw hat must be the SAME woman in every cell: 62 years old, short silver-grey hair, straw hat with an orange band, orange hi-vis vest with yellow stripes, cream long sleeves, navy trousers, blue gloves. Kind and dignified, never pitiful or comical.
-Keep each facial expression from the reference (smiling or tired with sweat drops).
+Keep each facial expression from the reference (smiling or tired). Sweat drops go OUTSIDE the face outline only: never put any drop on the face or near the eyes, it reads as crying.
 Background must be perfectly flat pure magenta #FF00FF. No shadows, gradient, grid lines, text or watermark. Never use magenta or pink-purple on the figures. 16:9, 2K or larger.
 ```
 
@@ -91,7 +91,7 @@ Background must be perfectly flat pure magenta #FF00FF. No shadows, gradient, gr
 | 批 | 內容 | 狀態 | AGY 備註（用咗咩模型、解像度、有咩未搞掂） |
 |---|---|---|---|
 | 1 | `bg-heat.png`，定風格 | 完成（Tommy 2026-12-30 批准） | 模型：Antigravity 內置 `generate_image`（Nano Banana）；解像度：`1344×756`（16:9，工具原生輸出 JPG，已原像素轉存 PNG）；出圖次數：1 次（對照 `refs/bg-heat.png` 結構偏移 `(0,0)/1280`，無多餘物件／文字，招牌留空）；未搞掂：工具原生闊度為 1344px（無解像度參數可選 2K+），未達 ≥2048 要求，未作人工放大，待 Tommy／Claude 驗收決定 |
-| 2 | `people-a.png`，定霞姐個樣 | 待驗收 | 模型：Antigravity 內置 `generate_image`（Nano Banana）；解像度：`1344×756`（16:9 原生大細，原像素轉存 PNG，未人工放大）；出圖次數：2 次（第 1 次偏似幾何 icon 且缺漏湯水／膠布未夠清，按要求重出第 2 次加強繪本卡通感，揀第 2 版）；`process_art.py`：未測試（環境無 `numpy`；純 Pillow 模擬去底確認純洋紅底 `(254,1,254)`、8 格皆無過界、結構偏移 `(0,0)/1280`）；邊格未夠好：8 格人物統一、無多餘或缺少肢體／工具；第 6 格膠布紅十字面積偏細、第 4 格袋底湯水較貼近鞋面，建議驗收留意 |
+| 2 | `people-a.png`，定霞姐個樣 | 待批准 | 模型：Antigravity 內置 `generate_image`（Nano Banana）；解像度：`1344×756`（16:9 原生大細，原像素轉存 PNG，未人工放大）；出圖次數：2 次（第 1 次偏似幾何 icon 且缺漏湯水／膠布未夠清，按要求重出第 2 次加強繪本卡通感，揀第 2 版）；`process_art.py`：未測試（環境無 `numpy`；純 Pillow 模擬去底確認純洋紅底 `(254,1,254)`、8 格皆無過界、結構偏移 `(0,0)/1280`）；邊格未夠好：8 格人物統一、無多餘或缺少肢體／工具；第 6 格膠布紅十字面積偏細、第 4 格袋底湯水較貼近鞋面，建議驗收留意 |
 | 3 | `people-b.png`、`objects.png` | 鎖住 | |
 | 4 | `bg-street`、`bg-soup`、`bg-glass`、`bg-bin`、`bg-drain` | 鎖住 | |
 
@@ -114,6 +114,13 @@ Background must be perfectly flat pure magenta #FF00FF. No shadows, gradient, gr
 - 解像度 1344×756 接受，見第 5 節。
 - Claude 執咗自己嗰邊三樣：高身畫面頂部天空接口、底部幼線、細手機兩側接口；`refs/bg-soup.png` 影闊咗。
 - Tommy 已批准。
+
+### 第 2 批驗收（Claude）
+- 範圍啱：只改咗 `art-raw/people-a.png` 同進度表，`main` 冇郁。
+- 8 格同一個人、同一身衫，位置零偏移，冇過界，手指同工具數目啱。
+- 去底後喺四種底色睇過，冇洋紅邊。六個尺寸玩晒冇出錯。
+- Claude 執咗：收緊去底（清紫影、先放大再裁）；4 格眼角旁嘅細汗遠睇似眼淚，用 `tools/touchups.json` 抹走。原圖冇改。
+- 建議批准，等 Tommy 決定。
 
 ## 9. Claude 用嘅指令
 ```
