@@ -95,7 +95,7 @@ Background must be perfectly flat pure magenta #FF00FF. No shadows, gradient, gr
 | 1 | `bg-heat.png`，定風格 | 完成（Tommy 2026-12-30 批准） | 模型：Antigravity 內置 `generate_image`（Nano Banana）；解像度：`1344×756`（16:9，工具原生輸出 JPG，已原像素轉存 PNG）；出圖次數：1 次（對照 `refs/bg-heat.png` 結構偏移 `(0,0)/1280`，無多餘物件／文字，招牌留空）；未搞掂：工具原生闊度為 1344px（無解像度參數可選 2K+），未達 ≥2048 要求，未作人工放大，待 Tommy／Claude 驗收決定 |
 | 2 | `people-a.png`，定霞姐個樣 | 完成（Tommy 2026-12-30 批准） | 模型：Antigravity 內置 `generate_image`（Nano Banana）；解像度：`1344×756`（16:9 原生大細，原像素轉存 PNG，未人工放大）；出圖次數：2 次（第 1 次偏似幾何 icon 且缺漏湯水／膠布未夠清，按要求重出第 2 次加強繪本卡通感，揀第 2 版）；`process_art.py`：未測試（環境無 `numpy`；純 Pillow 模擬去底確認純洋紅底 `(254,1,254)`、8 格皆無過界、結構偏移 `(0,0)/1280`）；邊格未夠好：8 格人物統一、無多餘或缺少肢體／工具；第 6 格膠布紅十字面積偏細、第 4 格袋底湯水較貼近鞋面，建議驗收留意 |
 | 3 | `people-b.png`、`objects.png` | 完成（Tommy 2026-12-30 批准） | 模型：Antigravity 內置 `generate_image`（Nano Banana）；解像度：兩張皆為原生 `1344×756`（16:9，原像素轉存 PNG，未人工放大）；出圖次數：`people-b` 2 次（第 1 版第 2 格右手凌空、第 3 格左手由背心正中生出、第 2/4 格眼角有細汗，第 2 版已全數修正並確保汗滴只放面龐外圍；婆婆衫用安全灰藍色免去底穿窿）、`objects` 1 次（16 件物件風格統一、無文字或商標）；`process_art.py`：未測試（環境無 `numpy`；純 Pillow 模擬去底確認純洋紅底、`people-b` 8 格及 `objects` 16 格皆無過界、結構偏移皆 `(0,0)/1280`）；備註：`people-b` 第 2 格垃圾桶外殼無畫深藍投入口、第 3 格踎低清渠口改以長鉗／長棍自然輔助，建議驗收留意 |
-| 4 | `bg-street`、`bg-soup`、`bg-glass`、`bg-bin`、`bg-drain`（跟呢個次序出） | 鎖住（餘下 `bg-bin`、`bg-drain` 由 Tommy 用 Google AI Studio 出，AGY 唔使做） | 模型：Antigravity 內置 `generate_image`（`gemini-nano-banana-3`）；解像度：已完成兩張皆原生 `1344×756`（16:9，原像素轉存 PNG）；已完成 2/5：`bg-street.png`（出 1 次，偏移 `(0,0)/1280`）、`bg-soup.png`（出 2 次，第 1 次畫面偏高，第 2 次修正至偏移 `(0,0)/1280`）；停工原因：出第 3 張 `bg-glass.png` 時撞限額（`Quota exceeded for model gemini-nano-banana-3: retry after 3h30m23s`，約香港時間 17:53 後恢復）；尚欠 3 張：`bg-glass.png`、`bg-bin.png`、`bg-drain.png` |
+| 4 | `bg-street`、`bg-soup`、`bg-glass`、`bg-bin`、`bg-drain`（跟呢個次序出） | 待批准（後三張由 Tommy 用 Google AI Studio 出） | 模型：Antigravity 內置 `generate_image`（`gemini-nano-banana-3`）；解像度：已完成兩張皆原生 `1344×756`（16:9，原像素轉存 PNG）；已完成 2/5：`bg-street.png`（出 1 次，偏移 `(0,0)/1280`）、`bg-soup.png`（出 2 次，第 1 次畫面偏高，第 2 次修正至偏移 `(0,0)/1280`）；停工原因：出第 3 張 `bg-glass.png` 時撞限額（`Quota exceeded for model gemini-nano-banana-3: retry after 3h30m23s`，約香港時間 17:53 後恢復）；尚欠 3 張：`bg-glass.png`、`bg-bin.png`、`bg-drain.png` |
 
 ## 8. Claude 驗收
 - [ ] 只改咗 `art-raw/` 同第 7 節
@@ -132,11 +132,14 @@ Background must be perfectly flat pure magenta #FF00FF. No shadows, gradient, gr
 - 第 3 格清渠口用長鉗，合理，接受。
 - 六個尺寸玩晒冇出錯。Tommy 已批准。
 
-### 第 4 批驗收（Claude，進行中）
+### 第 4 批驗收（Claude）
 - `bg-street`、`bg-soup`：範圍啱、分區零偏移、冇字冇商標、同 bg-heat 似同一條街。建議批准。
 - Claude 執咗自己嗰邊：天空向上延伸改用抹勻頂色（`art/top-*.webp`），冇直紋；放工嗰幕加黃昏色。
 - `bg-glass`：Tommy 用 Google AI Studio 出，2576×1449，分區零偏移，畫風同其餘一致。建議批准。
-- 餘下 `bg-bin`、`bg-drain`。
+- `bg-bin`、`bg-drain`：同樣由 AI Studio 出，2576×1449，結構位置零偏移，冇字冇商標。
+- 天空延伸改用中位數濾波，樓宇邊位清晰、冇直紋。
+- 背景 6/6、人物同物件 32/32，成個 `index.html` 3.2 MB。六個尺寸由頭玩到尾，冇出錯。
+- 建議批准，等 Tommy 決定合唔合併去 `main`。
 
 ## 9. Claude 用嘅指令
 ```

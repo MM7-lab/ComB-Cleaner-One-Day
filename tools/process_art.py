@@ -41,7 +41,10 @@ for f in sorted(raw.glob('*.png')) + sorted(raw.glob('*.jpg')) + sorted(raw.glob
     im = cover(Image.open(f).convert('RGB')); n = f.stem
     if n.startswith('bg-'):
         a = np.asarray(im.resize((2048, 1152), Image.LANCZOS)).copy(); a[-7:] = a[-8]      # 參考圖最底有條幼線，AI 會照抄，抹走佢
-        top = Image.fromarray(a[:7].mean(0, keepdims=True).repeat(4, 0).astype('uint8')).resize((96, 4), Image.BOX).filter(ImageFilter.GaussianBlur(5)); top.save(out / f'top-{n[3:]}.webp', lossless=True)      # 天空延伸用：抹勻嘅頂色，唔會有直紋
+        row = a[:7].mean(0)[::4]      # 天空延伸用：抹走紙紋直線，但保留樓宇邊位（中位數濾波）
+        for _ in range(4): row = np.median(np.stack([np.roll(np.pad(row, ((20, 20), (0, 0)), 'edge'), s, 0)[20:-20] for s in range(-14, 15)]), 0)
+        for _ in range(3): row = np.stack([np.pad(row, ((1, 1), (0, 0)), 'edge')[s:s + len(row)] for s in range(3)]).mean(0)
+        Image.fromarray(np.repeat(row[None], 4, 0).clip(0, 255).astype('uint8')).save(out / f'top-{n[3:]}.webp', lossless=True)
         Image.fromarray(a).save(out / f'{n}.webp', quality=82, method=6); print(n, '→ 背景')
     elif n in sheets:
         s = sheets[n]; k = key(im); W, H = k.size; cw, ch = W / s['cols'], H / s['rows']
