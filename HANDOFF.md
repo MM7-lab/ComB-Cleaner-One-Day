@@ -90,7 +90,7 @@ Background must be perfectly flat pure magenta #FF00FF. No shadows, gradient, gr
 
 | 批 | 內容 | 狀態 | AGY 備註（用咗咩模型、解像度、有咩未搞掂） |
 |---|---|---|---|
-| 1 | `bg-heat.png`，定風格 | 進行中 | |
+| 1 | `bg-heat.png`，定風格 | 待驗收 | 模型：Antigravity 內置 `generate_image`（Nano Banana）；解像度：`1344×756`（16:9，工具原生輸出 JPG，已原像素轉存 PNG）；出圖次數：1 次（對照 `refs/bg-heat.png` 結構偏移 `(0,0)/1280`，無多餘物件／文字，招牌留空）；未搞掂：工具原生闊度為 1344px（無解像度參數可選 2K+），未達 ≥2048 要求，未作人工放大，待 Tommy／Claude 驗收決定 |
 | 2 | `people-a.png`，定霞姐個樣 | 鎖住 | |
 | 3 | `people-b.png`、`objects.png` | 鎖住 | |
 | 4 | `bg-street`、`bg-soup`、`bg-glass`、`bg-bin`、`bg-drain` | 鎖住 | |
