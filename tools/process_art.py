@@ -54,3 +54,10 @@ for f in sorted(raw.glob('*.png')) + sorted(raw.glob('*.jpg')) + sorted(raw.glob
             g.save(out / f"{c['k']}.webp", quality=88, method=6)
         print(n, '→', len(s['cells']), '件')
     else: print('略過（檔名唔啱）', f.name)
+for s in fix.get('貼圖', []):      # 由一件物品抄一忽貼去另一件
+    if not ((out / f"{s['from']}.webp").exists() and (out / f"{s['to']}.webp").exists()): continue
+    a, b = Image.open(out / f"{s['from']}.webp").convert('RGBA'), Image.open(out / f"{s['to']}.webp").convert('RGBA')
+    x0, y0, x1, y1 = (round(v * (a.width, a.height)[i % 2]) for i, v in enumerate(s['box'])); q = a.crop((x0, y0, x1, y1)); w, h = q.size
+    yy, xx = np.mgrid[:h, :w]; r = h * .36; dx = np.maximum(np.abs(xx - w / 2) - (w / 2 - r - 6), 0); d = np.hypot(dx, yy - h / 2)
+    q.putalpha(Image.fromarray((np.clip((r - d) / 5, 0, 1) * 255).astype('uint8'))); q = q.rotate(s['rot'], Image.BICUBIC, expand=True)
+    b.alpha_composite(q, (round(s['at'][0] * b.width - q.width / 2), round(s['at'][1] * b.height - q.height / 2))); b.save(out / f"{s['to']}.webp", quality=88, method=6); print('貼圖', s['from'], '→', s['to'])
