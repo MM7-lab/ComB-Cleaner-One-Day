@@ -65,11 +65,11 @@ Palette: orange #FF8A1F, navy #1F3262, coral #F2937C, mint #8ED1BD, warm yellow 
 | 檔案 | 加 |
 |---|---|
 | bg-heat | `Midday, strong hot sun, warm sky.` |
-| bg-street | `Clear pleasant daytime.` |
-| bg-soup | `Early morning, soft golden light, stone wall with banyan roots.` |
-| bg-glass | `Morning, sloping street beside stairs.` |
-| bg-bin | `Afternoon, street corner beside a yellow building.` |
-| bg-drain | `Late afternoon just before rain, grey clouds, still readable colours.` |
+| bg-street | `Clear pleasant daytime, light blue sky. On the far right, behind the street, paint soft green hills above a calm pale harbour. Asphalt road with a yellow line along the bottom edge.` |
+| bg-soup | `Early morning, low sun, soft golden light. Old stone retaining wall with a banyan tree and hanging roots, flat empty pavement on the left at the top of the stairs.` |
+| bg-glass | `Mid-morning, light blue sky. Sloping pavement beside the stone stairs, with a red handrail.` |
+| bg-bin | `Afternoon, warm light, street corner beside the yellow building. On the far right paint soft green hills above a calm pale harbour.` |
+| bg-drain | `Late afternoon just before rain: soft light-grey clouds, slightly cooler colours, but still bright and clearly readable, NOT dark, no rain, no puddles, no drain cover. On the far right paint soft green hills above a calm pale harbour. Asphalt road with a yellow line along the bottom edge.` |
 
 ### 人物（people-a、people-b）
 ```
@@ -94,8 +94,8 @@ Background must be perfectly flat pure magenta #FF00FF. No shadows, gradient, gr
 |---|---|---|---|
 | 1 | `bg-heat.png`，定風格 | 完成（Tommy 2026-12-30 批准） | 模型：Antigravity 內置 `generate_image`（Nano Banana）；解像度：`1344×756`（16:9，工具原生輸出 JPG，已原像素轉存 PNG）；出圖次數：1 次（對照 `refs/bg-heat.png` 結構偏移 `(0,0)/1280`，無多餘物件／文字，招牌留空）；未搞掂：工具原生闊度為 1344px（無解像度參數可選 2K+），未達 ≥2048 要求，未作人工放大，待 Tommy／Claude 驗收決定 |
 | 2 | `people-a.png`，定霞姐個樣 | 完成（Tommy 2026-12-30 批准） | 模型：Antigravity 內置 `generate_image`（Nano Banana）；解像度：`1344×756`（16:9 原生大細，原像素轉存 PNG，未人工放大）；出圖次數：2 次（第 1 次偏似幾何 icon 且缺漏湯水／膠布未夠清，按要求重出第 2 次加強繪本卡通感，揀第 2 版）；`process_art.py`：未測試（環境無 `numpy`；純 Pillow 模擬去底確認純洋紅底 `(254,1,254)`、8 格皆無過界、結構偏移 `(0,0)/1280`）；邊格未夠好：8 格人物統一、無多餘或缺少肢體／工具；第 6 格膠布紅十字面積偏細、第 4 格袋底湯水較貼近鞋面，建議驗收留意 |
-| 3 | `people-b.png`、`objects.png` | 待批准 | 模型：Antigravity 內置 `generate_image`（Nano Banana）；解像度：兩張皆為原生 `1344×756`（16:9，原像素轉存 PNG，未人工放大）；出圖次數：`people-b` 2 次（第 1 版第 2 格右手凌空、第 3 格左手由背心正中生出、第 2/4 格眼角有細汗，第 2 版已全數修正並確保汗滴只放面龐外圍；婆婆衫用安全灰藍色免去底穿窿）、`objects` 1 次（16 件物件風格統一、無文字或商標）；`process_art.py`：未測試（環境無 `numpy`；純 Pillow 模擬去底確認純洋紅底、`people-b` 8 格及 `objects` 16 格皆無過界、結構偏移皆 `(0,0)/1280`）；備註：`people-b` 第 2 格垃圾桶外殼無畫深藍投入口、第 3 格踎低清渠口改以長鉗／長棍自然輔助，建議驗收留意 |
-| 4 | `bg-street`、`bg-soup`、`bg-glass`、`bg-bin`、`bg-drain` | 鎖住 | |
+| 3 | `people-b.png`、`objects.png` | 完成（Tommy 2026-12-30 批准） | 模型：Antigravity 內置 `generate_image`（Nano Banana）；解像度：兩張皆為原生 `1344×756`（16:9，原像素轉存 PNG，未人工放大）；出圖次數：`people-b` 2 次（第 1 版第 2 格右手凌空、第 3 格左手由背心正中生出、第 2/4 格眼角有細汗，第 2 版已全數修正並確保汗滴只放面龐外圍；婆婆衫用安全灰藍色免去底穿窿）、`objects` 1 次（16 件物件風格統一、無文字或商標）；`process_art.py`：未測試（環境無 `numpy`；純 Pillow 模擬去底確認純洋紅底、`people-b` 8 格及 `objects` 16 格皆無過界、結構偏移皆 `(0,0)/1280`）；備註：`people-b` 第 2 格垃圾桶外殼無畫深藍投入口、第 3 格踎低清渠口改以長鉗／長棍自然輔助，建議驗收留意 |
+| 4 | `bg-street`、`bg-soup`、`bg-glass`、`bg-bin`、`bg-drain`（跟呢個次序出） | 待做 | |
 
 ## 8. Claude 驗收
 - [ ] 只改咗 `art-raw/` 同第 7 節
@@ -130,7 +130,7 @@ Background must be perfectly flat pure magenta #FF00FF. No shadows, gradient, gr
 - people-b 8 格、objects 16 件：位置零偏移、冇過界、冇字冇商標，去底冇穿窿。汗滴全部喺面外面。婆婆件衫改做灰藍，避開洋紅，啱。
 - Claude 執咗：第 2 格外殼冇投入口，由 `objects` 嘅垃圾桶抄過去貼返（`tools/touchups.json`）。原圖冇改。
 - 第 3 格清渠口用長鉗，合理，接受。
-- 六個尺寸玩晒冇出錯。建議批准，等 Tommy 決定。
+- 六個尺寸玩晒冇出錯。Tommy 已批准。
 
 ## 9. Claude 用嘅指令
 ```
