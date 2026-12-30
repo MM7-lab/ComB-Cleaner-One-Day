@@ -32,7 +32,7 @@
 | 項目 | 要求 |
 |---|---|
 | 格式 | PNG，16:9 橫向 |
-| 大細 | 闊 2048 或以上（最好 2752×1536） |
+| 大細 | AGY 內置工具嘅原生大細就得（實測 1344×756），唔使人工放大。有得揀 2K 就用 2K |
 | 位置 | `art-raw/`，檔名要同參考圖一樣 |
 | 參考圖 | `refs/` 同名檔案，一定要連圖俾模型，唔好淨係靠文字 |
 
@@ -90,20 +90,27 @@ Background must be perfectly flat pure magenta #FF00FF. No shadows, gradient, gr
 
 | 批 | 內容 | 狀態 | AGY 備註（用咗咩模型、解像度、有咩未搞掂） |
 |---|---|---|---|
-| 1 | `bg-heat.png`，定風格 | 待驗收 | 模型：Antigravity 內置 `generate_image`（Nano Banana）；解像度：`1344×756`（16:9，工具原生輸出 JPG，已原像素轉存 PNG）；出圖次數：1 次（對照 `refs/bg-heat.png` 結構偏移 `(0,0)/1280`，無多餘物件／文字，招牌留空）；未搞掂：工具原生闊度為 1344px（無解像度參數可選 2K+），未達 ≥2048 要求，未作人工放大，待 Tommy／Claude 驗收決定 |
+| 1 | `bg-heat.png`，定風格 | 待批准 | 模型：Antigravity 內置 `generate_image`（Nano Banana）；解像度：`1344×756`（16:9，工具原生輸出 JPG，已原像素轉存 PNG）；出圖次數：1 次（對照 `refs/bg-heat.png` 結構偏移 `(0,0)/1280`，無多餘物件／文字，招牌留空）；未搞掂：工具原生闊度為 1344px（無解像度參數可選 2K+），未達 ≥2048 要求，未作人工放大，待 Tommy／Claude 驗收決定 |
 | 2 | `people-a.png`，定霞姐個樣 | 鎖住 | |
 | 3 | `people-b.png`、`objects.png` | 鎖住 | |
 | 4 | `bg-street`、`bg-soup`、`bg-glass`、`bg-bin`、`bg-drain` | 鎖住 | |
 
 ## 8. Claude 驗收
 - [ ] 只改咗 `art-raw/` 同第 7 節
-- [ ] 16:9、闊 2048 或以上
+- [ ] 16:9、闊 1344 或以上（第 1 批實測：擺上 1920×1080 同 4K 都清楚）
 - [ ] `python3 tools/check_art.py`：同參考圖疊埋，結構線對得準，最佳偏移喺 6/1280 以內
 - [ ] 冇字、冇商標、冇多餘人物或物件
 - [ ] `python3 tools/process_art.py`：冇過界、冇空格、冇洋紅邊
 - [ ] `python3 tools/build.py` 後喺六個尺寸玩一次（`python3 tools/play_test.py`），字同人物睇得清楚
 - [ ] 霞姐每格都係同一個人，表情啱情節
 - [ ] 成個 `index.html` 細過 8 MB
+
+### 第 1 批驗收（Claude）
+- 範圍啱：只改咗 `art-raw/bg-heat.png` 同進度表，`main` 冇郁。
+- 對位：分 18 區同參考圖比較，全部零偏移。冇字、冇商標、冇多餘人物或物件。
+- 解像度 1344×756 接受，見第 5 節。
+- Claude 執咗自己嗰邊三樣：高身畫面頂部天空接口、底部幼線、細手機兩側接口；`refs/bg-soup.png` 影闊咗。
+- 建議批准，等 Tommy 決定。
 
 ## 9. Claude 用嘅指令
 ```

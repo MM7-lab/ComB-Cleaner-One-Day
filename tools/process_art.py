@@ -27,7 +27,8 @@ def key(im):
 for f in sorted(raw.glob('*.png')) + sorted(raw.glob('*.jpg')) + sorted(raw.glob('*.webp')):
     im = cover(Image.open(f).convert('RGB')); n = f.stem
     if n.startswith('bg-'):
-        im.resize((2048, 1152), Image.LANCZOS).save(out / f'{n}.webp', quality=82, method=6); print(n, '→ 背景')
+        a = np.asarray(im.resize((2048, 1152), Image.LANCZOS)).copy(); a[-7:] = a[-8]      # 參考圖最底有條幼線，AI 會照抄，抹走佢
+        Image.fromarray(a).save(out / f'{n}.webp', quality=82, method=6); print(n, '→ 背景')
     elif n in sheets:
         s = sheets[n]; k = key(im); W, H = k.size; cw, ch = W / s['cols'], H / s['rows']
         for i, c in enumerate(s['cells']):

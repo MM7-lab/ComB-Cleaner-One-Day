@@ -160,12 +160,14 @@ const $ = q => document.getElementById(q), P = $('panel');
 let pick = [], habits = [], step = 'intro', hist = [], ac = null, guess = 0;
 const beep = (f, d = .15, type = 'sine', v = .07, a = 0) => { try { ac ||= new AudioContext(); const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + a; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d); } catch { } };
 function meters(p, s) { for (const [k, v] of [['p', p], ['s', s]]) { const e = $('m' + k); if (!e.children.length) e.innerHTML = Array.from({ length: START }, (_, i) => `<i class="${i === GOAL - 1 ? 'g' : ''}"></i>`).join('');[...e.children].forEach((x, i) => x.classList.toggle('x', i >= v)); $('n' + k).textContent = v; } }
-const BG = {/*BG*/}, bgRect = c => { const h = c[2] === 930 ? 900 : 664, w = h * 16 / 9; return [c[0] + c[2] / 2 - w / 2, c[1] + c[3] - h, w, h]; };
+const BG = {/*BG*/}, bgRect = c => { const h = c[2] === 930 ? 900 : c[0] < 0 ? 760 : 664, w = h * 16 / 9; return [c[0] + c[2] / 2 - w / 2, c[1] + c[3] - h, w, h]; };
 const BINAT = /<g transform="translate\(1530,742\)">[\s\S]*$/;
 function scene(cam, art, o = {}) {
   const w = o.eve ? ['#f7a96b', '#ffe0b0'] : o.hot ? ['#ffb35c', '#ffe6b3'] : o.dark ? ['#7d8ca6', '#b8c3d0'] : ['#9fdcf0', '#e6f6ee'];
-  $('scene').setAttribute('viewBox', cam.join(' ')); const id = o.cam ? DAY[ACT.indexOf(o)].id : 'street', [bx, by, bw, bh] = bgRect(cam);
-  $('scene').innerHTML = (o.nobin || BG[id] ? backdrop().replace(BINAT, '') : backdrop()) + (BG[id] ? `<image href="${BG[id]}" x="${bx}" y="${by}" width="${bw}" height="${bh}" preserveAspectRatio="xMidYMid slice"/>` + backdrop().match(/<text[\s\S]*?<\/text>/g).join('') + (id === 'street' || id === 'drain' ? at(1530, 742, 1, bin('old')) : '') : '') + (o.dark ? '<rect x="-1600" y="-900" width="4800" height="2200" fill="#2b3a5e" opacity=".22"/>' : o.eve ? '<rect x="-1600" y="-900" width="4800" height="2200" fill="#e0702a" opacity=".13"/>' : '') + art;
+  const id = o.cam ? DAY[ACT.indexOf(o)].id : 'street', [bx, by, bw, bh] = bgRect(cam), ar = $('stage').clientWidth / $('stage').clientHeight;
+  // 有插畫時：頂部將天空拉長遮接口；極闊嘅場景（細手機資料頁）就收窄，唔好闊過插畫
+  $('scene').setAttribute('viewBox', (BG[id] && cam[3] * ar > bw ? [bx, cam[1] + cam[3] - bw / ar, bw, bw / ar] : cam).join(' '));
+  $('scene').innerHTML = (o.nobin || BG[id] ? backdrop().replace(BINAT, '') : backdrop()) + (BG[id] ? `<svg x="${bx}" y="${by - 500}" width="${bw}" height="501" viewBox="0 0 ${bw} 3" preserveAspectRatio="none"><image href="${BG[id]}" width="${bw}" height="${bh}" preserveAspectRatio="none"/></svg><image href="${BG[id]}" x="${bx}" y="${by}" width="${bw}" height="${bh + 2}" preserveAspectRatio="none"/>` + backdrop().match(/<text[\s\S]*?<\/text>/g).join('') + (id === 'street' || id === 'drain' ? at(1530, 742, 1, bin('old')) : '') : '') + (o.dark ? '<rect x="-1600" y="-900" width="4800" height="2200" fill="#2b3a5e" opacity=".22"/>' : o.eve ? '<rect x="-1600" y="-900" width="4800" height="2200" fill="#e0702a" opacity=".13"/>' : '') + art;
   $('s1').setAttribute('stop-color', w[0]); $('s2').setAttribute('stop-color', w[1]); $('stage').style.background = w[0];
   $('sun').setAttribute('transform', `translate(${cam[0] + cam[2] * .8},${cam[1] + 40}) scale(${o.hot ? 1.25 : .8})`); if (o.dark) $('sun').style.opacity = 0;
 }
