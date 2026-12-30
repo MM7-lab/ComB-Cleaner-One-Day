@@ -92,7 +92,7 @@ Background must be perfectly flat pure magenta #FF00FF. No shadows, gradient, gr
 |---|---|---|---|
 | 1 | `bg-heat.png`，定風格 | 完成（Tommy 2026-12-30 批准） | 模型：Antigravity 內置 `generate_image`（Nano Banana）；解像度：`1344×756`（16:9，工具原生輸出 JPG，已原像素轉存 PNG）；出圖次數：1 次（對照 `refs/bg-heat.png` 結構偏移 `(0,0)/1280`，無多餘物件／文字，招牌留空）；未搞掂：工具原生闊度為 1344px（無解像度參數可選 2K+），未達 ≥2048 要求，未作人工放大，待 Tommy／Claude 驗收決定 |
 | 2 | `people-a.png`，定霞姐個樣 | 待批准 | 模型：Antigravity 內置 `generate_image`（Nano Banana）；解像度：`1344×756`（16:9 原生大細，原像素轉存 PNG，未人工放大）；出圖次數：2 次（第 1 次偏似幾何 icon 且缺漏湯水／膠布未夠清，按要求重出第 2 次加強繪本卡通感，揀第 2 版）；`process_art.py`：未測試（環境無 `numpy`；純 Pillow 模擬去底確認純洋紅底 `(254,1,254)`、8 格皆無過界、結構偏移 `(0,0)/1280`）；邊格未夠好：8 格人物統一、無多餘或缺少肢體／工具；第 6 格膠布紅十字面積偏細、第 4 格袋底湯水較貼近鞋面，建議驗收留意 |
-| 3 | `people-b.png`、`objects.png` | 鎖住 | |
+| 3 | `people-b.png`、`objects.png` | 進行中 | Tommy 指示直接繼續第 3 批 |
 | 4 | `bg-street`、`bg-soup`、`bg-glass`、`bg-bin`、`bg-drain` | 鎖住 | |
 
 ## 8. Claude 驗收
