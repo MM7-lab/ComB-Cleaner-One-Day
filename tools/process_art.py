@@ -41,6 +41,7 @@ for f in sorted(raw.glob('*.png')) + sorted(raw.glob('*.jpg')) + sorted(raw.glob
     im = cover(Image.open(f).convert('RGB')); n = f.stem
     if n.startswith('bg-'):
         a = np.asarray(im.resize((2048, 1152), Image.LANCZOS)).copy(); a[-7:] = a[-8]      # 參考圖最底有條幼線，AI 會照抄，抹走佢
+        top = Image.fromarray(a[:7].mean(0, keepdims=True).repeat(4, 0).astype('uint8')).resize((96, 4), Image.BOX).filter(ImageFilter.GaussianBlur(5)); top.save(out / f'top-{n[3:]}.webp', lossless=True)      # 天空延伸用：抹勻嘅頂色，唔會有直紋
         Image.fromarray(a).save(out / f'{n}.webp', quality=82, method=6); print(n, '→ 背景')
     elif n in sheets:
         s = sheets[n]; k = key(im); W, H = k.size; cw, ch = W / s['cols'], H / s['rows']
