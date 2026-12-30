@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head><meta charset="utf-8"><title>霞姐的一天</title>
+<meta name="claude:search" content="給小學生的故事選擇遊戲。玩家代替街道清潔工友霞姐工作一天，五幕故事每幕二選一，感受搬運、碎玻璃、酷熱、滿瀉垃圾桶和塞渠的處境，再請街坊改變兩個習慣。手繪香港舊街畫面，繁體中文，適合大電視全班玩。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>/* Chiron GoRound TC, SIL OFL 1.1, subset */
+/*FONT*/
+:root{--ink:#1f3262;--or:#ff8a1f;--rust:#a8430a;--red:#c92f24;--leaf:#2f7d4f;--blue:#2787a8;--paper:#fff3dc;--u:16px}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--paper);color:var(--ink);font:500 var(--u)/1.45 Chiron,"Noto Sans HK","PingFang HK","Microsoft JhengHei",sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;text-align:left}button:focus-visible{outline:.2em solid var(--red);outline-offset:.1em}
+b,strong,h1,h2{font-weight:800}[hidden]{display:none!important}h1,h2,p{margin:0}
+#app{height:100%;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1.45fr) minmax(0,1fr)}
+header{grid-column:1/3;background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:.3em 1.6em;padding:.55em 1em}
+.m{display:flex;align-items:center;gap:.5em;font-size:1.2em;font-weight:800;white-space:nowrap}.m b{min-width:1.3em;text-align:right;font-size:1.25em;line-height:1}
+.pp{display:flex;gap:.2em}.pp i{width:1.05em;height:1.05em;border-radius:50%;background:var(--or);box-shadow:inset 0 0 0 .13em #fff;transition:background .5s,opacity .5s}.pp.s i{background:#6fd0ea;border-radius:.28em}.pp i.x{background:none;opacity:.5}.pp i.g{margin-right:.55em;position:relative}.pp i.g::after{content:"";position:absolute;left:1.27em;top:-.2em;height:1.45em;width:.14em;background:#ffe08a}
+#goal{font-size:.95em;color:#ffe08a}#dots{margin-left:auto;display:flex;gap:.35em}#dots i{width:.8em;height:.8em;border-radius:50%;background:#ffffff35}#dots i.on{background:var(--or)}
+#full{width:44px;height:44px;border-radius:50%;background:#ffffff1f;display:grid;place-items:center;color:#fff}#full svg{width:24px}
+#stage{position:relative;overflow:hidden;background:#9fdcf0;transition:background 1s}#scene{position:absolute;inset:0;width:100%;height:100%}
+#panel{overflow:auto;padding:1.3em 1.5em;display:flex;flex-direction:column;gap:.85em}
+.when{font-weight:700;color:var(--rust);font-size:1.1em}h1{font-size:2.1em;line-height:1.15;text-wrap:balance}.txt{font-size:1.32em}
+.ch{display:grid;gap:.8em;margin-top:auto}.c{background:#fff;border-radius:.9em;padding:.8em 1.1em;box-shadow:0 .24em 0 #e3c999;min-height:64px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 .9em;align-items:center}.c:active{transform:translateY(.15em);box-shadow:none}
+.c i{grid-row:1/3;font-style:normal;font-weight:800;font-size:1.7em;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;background:var(--or)}.c+.c i{background:#6fd0ea}.c strong{font-size:1.45em;line-height:1.25}.c span{font-size:1.08em;color:#4b567f}
+.d{display:flex;flex-wrap:wrap;gap:.5em}.d span{font-weight:800;font-size:1.2em;border-radius:2em;padding:.15em .8em;background:#ffd9b0}.d .s{background:#c9ecf7}.d .up{background:#cdebd3}
+.know{background:var(--ink);color:#fff;border-radius:.9em;padding:.85em 1.1em;font-size:1.2em}.know b{color:#ffe08a;display:block;font-size:.92em}
+.big{background:var(--or);border-radius:.7em;font-weight:800;font-size:1.5em;padding:.5em 1em;min-height:52px;text-align:center;box-shadow:0 .17em 0 var(--rust)}.big:active{transform:translateY(.12em);box-shadow:none}.big:disabled{background:#e4d3ae;box-shadow:none;color:#5b6486;cursor:default}
+.sub{background:none;box-shadow:inset 0 0 0 2px var(--ink);border-radius:.7em;min-height:44px;padding:.35em 1em;text-align:center;font-weight:700;font-size:1.05em}.row{display:flex;flex-wrap:wrap;gap:.6em;margin-top:auto}.row .big{flex:1 1 60%}.row .sub{flex:1 1 auto}
+.list{display:grid;gap:.45em}.r{background:#fff;border-radius:.7em;padding:.5em .85em;min-height:48px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .7em;align-items:center;box-shadow:0 .16em 0 #e3c999}.r strong{font-size:1.12em;line-height:1.3}.r em{font-style:normal;color:#4b567f;grid-column:1}.r .bars{grid-area:1/2/3/3;display:flex;gap:.18em;align-items:center;font-weight:800}.bars i{width:.75em;height:1.35em;border-radius:.18em;background:var(--or)}.bars i.s{background:#4bb7d6}
+.r.on{background:var(--leaf);color:#fff}.r.on em{color:#fff}.r.ok{background:#d9efdd}.r .ar{grid-area:1/2/3/3;font-weight:800;font-size:1.15em;text-align:right;line-height:1.3}
+.lg{font-size:1em}.lg i{display:inline-block;width:.75em;height:1em;border-radius:.18em;background:var(--or);vertical-align:-.1em;margin:0 .25em 0 .5em}.lg i.s{background:#4bb7d6}
+.fine{font-size:.85em;color:#56608a}
+/* 真實資料頁 */
+.card{background:#fff;border-radius:.9em;padding:.8em 1em .9em;box-shadow:0 .2em 0 #e3c999;display:grid;gap:.6em}.card>p{font-size:1.05em;font-weight:700;line-height:1.35}
+.duo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 1em;align-items:center}.duo svg{height:11em;display:block}
+.hb{display:grid;gap:.5em}.hb div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.1em .6em;align-items:center}.hb label{grid-column:1/3;font-weight:700;font-size:1.05em;line-height:1.3}.hb label b{display:inline-grid;place-items:center;width:1.45em;height:1.45em;border-radius:50%;background:var(--red);color:#fff;font-size:.85em;margin-right:.35em}
+.trk{grid-column:1/3;display:flex;align-items:center;gap:.5em;font-weight:800;font-size:1.25em;line-height:1.1}.trk i,.col i{display:block;background:#1b7fc4;animation:gx .9s backwards cubic-bezier(.2,.8,.3,1)}.trk i{height:1.05em;border-radius:0 .25em .25em 0;transform-origin:0 50%}.hot{background:#d9600a!important}@keyframes gx{from{transform:scale(0,1)}}
+.hb.w div{grid-template-columns:auto minmax(0,1fr)}.hb.w svg{grid-row:1/3;width:5.4em;height:4.7em;display:block;border-radius:.4em}.hb.w label,.hb.w .trk{grid-column:2}
+.qz .ch{margin:0;gap:.6em}.qz .c{background:var(--paper)}.qz .c i{background:var(--red);color:#fff}.qz .c strong{grid-row:1/3}.qz [data-g]{cursor:pointer}
+.ppl{display:grid;grid-template-columns:repeat(5,1fr);gap:.3em;align-items:end}.ppl svg{width:100%;height:8.6em;display:block}.ppl .n{filter:grayscale(1);opacity:.42}
+.clk{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em;text-align:center}.clk svg{width:100%;height:6.6em;display:block}.clk span{display:block;font-weight:700;line-height:1.3}.clk b{display:block;font-size:1.25em;line-height:1.25}.clk i{display:inline-block;width:.8em;height:.8em;border-radius:50%;box-shadow:0 0 0 2px var(--ink);margin-right:.4em}
+.key{font-size:.95em;font-weight:500!important}.key i{display:inline-block;width:.9em;height:.9em;border-radius:.2em;vertical-align:-.1em;margin:0 .35em 0 0;background:#1b7fc4}.key i+i,.key .o{background:#e6ebf3;margin-left:1em}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:.6em;border-bottom:2px solid var(--ink);height:9em;align-items:end}.col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-weight:800;font-size:1.2em;line-height:1.25}.col i{width:62%;border-radius:.25em .25em 0 0;transform-origin:50% 100%;animation-name:gy}@keyframes gy{from{transform:scale(1,0)}}.lab{display:grid;grid-template-columns:repeat(4,1fr);gap:.6em;text-align:center;font-weight:700;line-height:1.25}
+.fa{display:grid;grid-template-columns:1fr 1fr;gap:.7em}.fa div{background:var(--ink);color:#fff;border-radius:.8em;padding:.6em .85em .7em;line-height:1.35;font-size:1.05em}.st{display:block;font-weight:500;color:#4b567f;font-size:.93em;line-height:1.35}.trk em{font-style:normal;color:var(--leaf)}.fa b{display:block;color:#ffe08a;font-size:1.45em;line-height:1.25}
+#panel.fct{font-size:1em}#panel.fct h1{font-size:1.75em}
+/* 場景動畫 */
+.fx{animation:fi .7s backwards}@keyframes fi{from{opacity:0;transform:translateY(24px)}}.sweep{transform-box:fill-box;transform-origin:40% 0;animation:sw .45s infinite alternate ease-in-out}@keyframes sw{from{transform:rotate(-16deg)}to{transform:rotate(22deg)}}
+.rock{transform-box:fill-box;transform-origin:50% 100%;animation:rk .5s infinite alternate ease-in-out}@keyframes rk{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.drip{animation:dr 1.3s infinite ease-in}@keyframes dr{from{transform:translateY(-14px);opacity:1}to{transform:translateY(16px);opacity:0}}.drip.b{animation-delay:.6s}
+.sweat{animation:dr 1.5s infinite}.rain{animation:ra .5s infinite linear}@keyframes ra{to{transform:translate(-24px,160px)}}.walk{animation:wa 5s forwards linear}@keyframes wa{to{transform:translateX(330px)}}
+.wv{transform-box:fill-box;transform-origin:0 100%;animation:wv .4s infinite alternate ease-in-out}@keyframes wv{from{transform:rotate(-12deg)}to{transform:rotate(16deg)}}
+.pop{font-weight:800;font-size:46px;text-anchor:middle;stroke:#fff;stroke-width:10;paint-order:stroke;animation:up 2.4s forwards}@keyframes up{0%{opacity:0;transform:translateY(30px)}15%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-40px)}}
+@media(min-width:900px) and (min-aspect-ratio:5/4){:root{--u:clamp(13px,min(1.06vw,1.92vh),62px)}#panel{font-size:1.06em}#panel.lite{font-size:1.38em;padding:1em 1.15em}#panel.fct{font-size:1.36em;padding:.8em 1em;gap:.65em}#panel.fct.tall{font-size:1.19em;gap:.55em}#app.info{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+@media(max-width:899px),(max-aspect-ratio:5/4){:root{--u:clamp(13px,2.35vw,28px)}#panel{padding-bottom:0!important}.row{position:sticky;bottom:0;background:var(--paper);padding:.5em 0 .8em}.fine{padding-bottom:.6em}.m{font-size:1.05em}#full{margin-left:.2em}#app{grid-template:auto minmax(0,34fr) minmax(0,66fr)/minmax(0,1fr)}header{grid-column:1}#panel{padding:1em 1.2em;gap:.7em}#app.info{grid-template-rows:auto minmax(0,20fr) minmax(0,80fr)}}
+@media(min-width:561px) and (max-width:899px),(min-width:561px) and (max-aspect-ratio:5/4){#panel:not(.lite){font-size:.84em}#panel.fct.tall{font-size:.93em}header{gap:.3em 1em}#goal{font-size:.85em}}
+@media(max-width:560px){#full{display:none!important}header{padding:.4em .8em;gap:.15em 1em}.m{font-size:1.05em}h1{font-size:1.75em}.txt{font-size:1.2em}.know{font-size:1.1em;padding:.7em .9em}#panel{padding:.8em 1em;gap:.6em}.c{padding:.6em .8em}.c strong{font-size:1.3em}.list{gap:.35em}.r{padding:.35em .7em;min-height:44px}#goal{order:4}#panel.fct{font-size:1em;gap:.5em;padding:.7em .9em}#panel.fct h1{font-size:1.55em}.duo svg{height:9.4em}.cols{height:7.5em}.ppl svg{height:7em}.clk svg{height:5.4em}.hb{gap:.3em}.fa{gap:.5em}.fa div{padding:.5em .65em;font-size:1em}.fa b{font-size:1.25em}.card{padding:.65em .8em;gap:.45em}}
+@media(max-width:560px) and (max-height:760px){#panel.fct{font-size:.88em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pop{opacity:1}}
+</style></head><body>
+<div id="app"><header><div class="m">體力 <span class="pp" id="mp"></span><b id="np"></b></div><div class="m">街道 <span class="pp s" id="ms"></span><b id="ns"></b></div><div id="goal"></div><div id="dots"></div><button id="full" aria-label="全螢幕"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></header>
+<main id="stage"><svg id="scene" preserveAspectRatio="xMidYMax meet" role="img" aria-label="舊區街道"></svg></main><section id="panel" aria-live="polite"></section></div>
+<script type="module">
+/*RULES*/
+/*ART*/
+/* ---------- 圖位：art/ 有圖就用圖，冇就用下面嘅 SVG 畫法 ---------- */
+const SP = {/*SP*/}, BOX = {/*BOX*/};
+const spr = (k, svg, rx = 0, sx = 0) => SP[k] ? `${rx ? `<ellipse cx="${sx}" cy="4" rx="${rx}" ry="10" fill="${N}" opacity=".22"/>` : ''}<image href="${SP[k]}" x="${BOX[k][0]}" y="${BOX[k][1]}" width="${BOX[k][2]}" height="${BOX[k][3]}"/>` : svg;
+const TRV = TRASH.slice(); TRASH.forEach((t, i) => { TRASH[i] = spr('t' + i, t); });
+const ha = (p, m) => { const low = p === 'sit' || p === 'tired'; const s = spr('ha-' + (p === 'sweep' ? 'broom' : p) + (m === 'sad' ? '-sad' : ''), haV(p, m), low ? 78 : 60, low ? -14 : 0); return p === 'sweep' && SP['ha-broom-sad'] ? `<g class="rock">${s}</g>` : s; };
+/* ---------- 霞姐 ---------- */
+const lim = (d, c = '#f4ede0', w = 16) => `<path d="${d}" fill="none" stroke="${N}" stroke-width="${w + 8}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const glove = (x, y, c = '#5b7bc0') => `<circle cx="${x}" cy="${y}" r="11" fill="${c}" ${st(3.5)}/>`;
+const broom = `<path d="M44-150L84-26" stroke="#b07a45" stroke-width="9" stroke-linecap="round"/><path d="M66-34l34-10 22 42q-28 14-54 4z" fill="#ff8a1f" ${st()}/><path d="M84-26l6 26M98-30l10 26" ${st(2.5)}/>`;
+const bottle = (x, y) => `<g transform="translate(${x},${y})" ${st(3.5)}><path d="M-9-30h18v-12h-18z" fill="#ff8a1f"/><path d="M-11-30h22l5 14v40h-32v-40z" fill="#9fdcf0"/></g>`;
+const sweat = `<g fill="#6fc6e8" ${st(2.5)}><path class="sweat" d="M-48-178q-9 14 0 18 9-4 0-18z"/><path class="sweat drip b" d="M46-186q-9 14 0 18 9-4 0-18z"/></g>`;
+function haV(p, mood = 'ok') {
+  const sad = mood === 'sad', head = `<circle cx="-2" cy="-186" r="34" fill="#f6c79c" ${st()}/><path d="M-34-192q-7 26 6 34M30-192q7 26-6 34" stroke="${N}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M-34-192q-7 26 6 34M30-192q7 26-6 34" stroke="#d3d6de" stroke-width="7" fill="none" stroke-linecap="round"/>${sad ? `<path d="M-22-184q6 5 12 0M6-184q6 5 12 0" fill="none" ${st(3.5)}/><path d="M-10-164q9-9 20 0" fill="none" ${st(4)}/>` : `<circle cx="-13" cy="-187" r="4.5" fill="${N}"/><circle cx="11" cy="-187" r="4.5" fill="${N}"/><path d="M-12-173q11 12 22 0" fill="none" ${st(4)}/>`}<path d="M-26-176q5 4 9 2M22-176q-5 4-9 2" fill="none" stroke="#d99a6c" stroke-width="2.5"/><path d="M-66-202q64 24 128 0-22-10-30-14-8-32-34-32t-34 32q-8 4-30 14z" fill="#f3d58a" ${st()}/><path d="M-36-216q34 14 68 0l-2-10q-32 12-64 0z" fill="#ff8a1f"/>`;
+  const torso = `<path d="M-34-150q30-16 62 0l6 80h-74z" fill="#f4ede0" ${st()}/><path d="M-34-150q8-8 20-10l10 34 12-34q12 2 20 10l5 76h-72z" fill="#ff8a1f" ${st()}/><path d="M-38-98h70M-20-154v78M16-154v78" stroke="#fff3a6" stroke-width="8"/>`;
+  const legs = `<path d="M-30-74h54l4 74h-24l-6-46-8 46h-24z" fill="#33508f" ${st()}/><path d="M-34 0h28M4 0h28" stroke="${N}" stroke-width="12" stroke-linecap="round"/>`;
+  const sh = `<ellipse cx="0" cy="4" rx="60" ry="10" fill="${N}" opacity=".22"/>`, La = lim('M-32-142q-26 30-10 62') + glove(-41, -78), Ra = lim('M26-142q26 14 30 30') + glove(57, -110), Rd = lim('M26-142q24 30 12 62') + glove(39, -80), wet = sad ? sweat : '';
+  if (p === 'sweep') return `${sh}<g class="sweep">${broom}</g>${legs}${torso}${La}${Ra}${head}${wet}`;
+  if (p === 'broom') return `${sh}${broom}${legs}${torso}${La}${Ra}${head}${wet}`;
+  if (p === 'lift') return `${sh}${legs}${torso}${head}<g transform="translate(6,-14) rotate(-12)">${shell.replace(CIG, '')}${slot(0, -84, 60, 24)}</g>${lim('M-32-142q-40 22-22 62')}${glove(-52, -78)}${lim('M26-142q48 18 28 62')}${glove(52, -78)}${wet}`;
+  if (p === 'carry') return `${sh}${legs}${torso}${head}<g transform="translate(-2,-20) scale(1.25)">${sackV(1)}</g>${lim('M-32-142q-30 40-8 62')}${glove(-36, -80)}${lim('M26-142q30 40 8 62')}${glove(31, -80)}${wet}`;
+  if (p === 'half') return `${sh}${legs}${torso}${lim('M-32-142q-34 30-36 58')}${glove(-68, -82)}<g transform="translate(-70,-24) scale(.72)">${sackV(0)}</g>${Rd}${head}`;
+  if (p === 'hurt') return `${sh}${legs}${torso}${La}${lim('M26-142q30 4 26-26')}<g transform="translate(52,-174)"><circle r="13" fill="#f6c79c" ${st(3.5)}/><path d="M-11-3h22" stroke="#fff" stroke-width="10"/><path d="M-3-3h6M0-6v6" stroke="#c92f24" stroke-width="3"/></g>${head}${wet}`;
+  if (p === 'tool') return `${sh}${legs}${torso}${La}<g ${st(3.5)}><path d="M54-116L70-18" stroke-width="8" stroke="#8a93ad"/><path d="M46-24h52l8 24H40z" fill="#8fd0e6"/></g>${Ra}${head}`;
+  if (p === 'wipe') return `${sh}${broom}${legs}${torso}${head}${Ra}${lim('M-32-142q-40 0-14-44')}${glove(-40, -192)}${sweat}`;
+  if (p === 'sit' || p === 'tired') return `<ellipse cx="-14" cy="4" rx="78" ry="10" fill="${N}" opacity=".22"/><g ${st()}><path d="M-34-44h72v44h-72z" fill="#e2574c"/><path d="M-34-28h72M-16-44v44M4-44v44M22-44v44" stroke-width="3"/></g><g transform="translate(0,30)">${torso}</g>${lim('M-14-46h-44v40', '#33508f', 20)}${lim('M6-44h-40v42', '#33508f', 20)}<path d="M-76 0h26M-52 2h26" stroke="${N}" stroke-width="12" stroke-linecap="round"/><g transform="translate(0,30)">${p === 'sit' ? `${bottle(-62, -150)}${lim('M-32-142q-44 14-28-10')}${glove(-60, -152)}` : lim('M-32-142q-26 30-24 58') + glove(-56, -84)}${Rd}${head}${wet}</g>`;
+  if (p === 'squat') return `${sh}${lim('M-14-46l-32 14 12 28', '#33508f', 20)}${lim('M10-46l30 14-10 28', '#33508f', 20)}<path d="M-46 0h28M20 0h28" stroke="${N}" stroke-width="12" stroke-linecap="round"/><g transform="translate(-4,34)">${torso}${lim('M-32-142q-46 30-58 88')}${glove(-90, -54)}${lim('M-6-126q-40 40-62 76')}${glove(-68, -50)}${head}${wet}</g>`;
+  if (p === 'wave') return `${sh}${broom}${legs}${torso}<g class="wv">${lim('M-32-142q-30 6-40-46')}${glove(-72, -190)}</g>${Ra}${head}`;
+  return `${sh}${broom}${legs}${torso}${La}${Ra}${head}${wet}`;
+}
+/* ---------- 物件 ---------- */
+const sack = l => spr('sack' + (l ? 1 : 0), sackV(l)), sackV = leak => `<path d="M-34 0q-22-62 20-78l-10-20 18 10 8-14 9 14 18-10-10 20q42 16 20 78z" fill="#4a4f63" ${st()}/><path d="M-22-18q-4-28 14-40" fill="none" stroke="#8088a3" stroke-width="5" stroke-linecap="round"/>${leak ? `<ellipse cx="6" cy="4" rx="52" ry="8" fill="#c98a3a" opacity=".85"/><path class="drip" d="M30-14q-8 12 0 16 8-4 0-16z" fill="#c98a3a"/><path class="drip b" d="M-24-10q-8 12 0 16 8-4 0-16z" fill="#c98a3a"/>` : ''}`;
+const shardV = `<path d="M-46 4l12-38 14 22 10-46 16 40 14-28 10 30 18-18 6 38z" fill="#d6f3f7" ${st()}/>`, glassbagV = `<path d="M-40 0q-16-56 20-66l-8-16 16 8 8-12 8 12 16-8-8 16q36 10 20 66z" fill="#eef1f6" ${st()}/><path d="M22-34l34-22-14 32zM-26-26l-32-14 16 28zM0-50l12-36 8 34z" fill="#bfe9f2" ${st(3.5)}/>`, shard = spr('shard', shardV), glassbag = spr('glassbag', glassbagV);
+const coneV = `<g ${st()}><path d="M-10-56h20l14 50h-48z" fill="#ff8a1f"/><path d="M-15-36h30l4 14h-38z" fill="#fff"/><path d="M-32-6h64v8h-64z" fill="#ff8a1f"/></g>`;
+const cone = spr('cone', coneV);
+const cup = `<g>${TRASH[0]}</g>`, heap = [[-70, 6, 1], [-24, 10, 0], [26, 8, 3], [74, 6, 2], [-48, -22, 4], [2, -20, 2], [50, -22, 0], [18, -48, 1]].slice().reverse().map(([x, y, k]) => `<g transform="translate(${x},${y})">${TRASH[k]}</g>`).join('');
+const grate = b => spr('grate' + (b ? 1 : 0), grateV(b)), grateV = b => `<g ${st(3.5)}><path d="M-62-10h124l12 24h-148z" fill="#3a4258"/><path d="M-40-10l-6 24M-18-10l-3 24M4-10v24M26-10l3 24M48-10l6 24" stroke="#8a93ad" stroke-width="5"/></g>${b ? `<g ${st(2.5)}><path d="M-50 2q12-18 26-2-12 12-26 2z" fill="#d9822b"/><path d="M-20-8q14-14 24 4-16 8-24-4z" fill="#b8642a"/><path d="M8 4q12-16 26 0-14 10-26 0z" fill="#e0a13a"/><path d="M36-8q14-10 22 6-14 6-22-6z" fill="#8a9c45"/><path d="M-34-12l24 6M18-14l22 4" stroke="#fff" stroke-width="7"/><path d="M-14-7l6 1.500M36-11l6 1" stroke="#ff8a1f" stroke-width="7"/></g>` : ''}`;
+const rain = `<g stroke="#e8f6fb" stroke-width="4" opacity=".8" stroke-linecap="round"><g class="rain">${Array.from({ length: 150 }, (_, i) => `<path d="M${(i * 137) % 1900 - 100} ${(i * 83) % 1000 - 180}l-9 58"/>`).join('')}</g></g>`;
+const flood = `<path d="M-1600 780Q-1200 768-800 780T0 780 400 776 800 780 1200 776 1600 780 2400 780 3200 780V1200H-1600z" fill="#4e9fc4" opacity=".82"/><path d="M640 806q40-10 80 0t80 0M960 830q40-10 80 0t80 0M1180 806q40-10 80 0t80 0" fill="none" stroke="#d9f1f8" stroke-width="6" stroke-linecap="round"/>`;
+const at = (x, y, k, b, c = '') => `<g transform="translate(${x},${y}) scale(${k})"><g class="${c}">${b}</g></g>`, pplV = (k, on) => person(k, on).replace(/<g transform="translate\(0,-222\)">[\s\S]*$/, ''), ppl = (k, on) => spr('p-' + k + (k === 'walk' && on ? '1' : ''), pplV(k, on), 40);
+const slot = (x, y, w, h) => `<rect x="${x - w / 2}" y="${y}" width="${w}" height="${h}" rx="${Math.min(w, h) / 2}" fill="${N}"/>`;
+const CIG = '<path d="M-10-132l16-8M8-131l14-4" stroke="#fff" stroke-width="6" stroke-linecap="round"/>';
+const shell = `<path d="M-44-104h88l-7 104h-74z" fill="#ff8a1f" ${st()}/><path d="M18-102h24l-6 100h-22z" fill="#d96b0c"/><path d="M-52-122h104v20h-104z" fill="#ffa64d" ${st()}/><path d="M-24-130h48l-5 10h-38z" fill="#8a93ad" ${st(3.5)}/>${CIG}`;
+const binbagV = `<path d="M-34 0l-6-78q40-20 80 0l-6 78z" fill="#4a4f63" ${st()}/><path d="M-40-78q40 18 80 0" fill="none" stroke="#8088a3" stroke-width="5"/><path d="M-22-86l12-22 22 6 8 18M6-88l24-14 4 20" fill="#fff" ${st(3.5)}/>`;
+const binbag = spr('binbag', binbagV);
+const bin = k => spr('bin', binV(k), 58), binV = k => k === 'new' ? `<path d="M40-96l44-12v96l-44 12z" fill="#ffa64d" ${st()}/><path d="M-44-96q0-46 44-46t44 46v96h-88z" fill="#ff8a1f" ${st()}/><path d="M-16-82h52v76h-52z" fill="#fff3dc" ${st(4)}/><path d="M-8-6l-4-56q22-12 44 0l-4 56z" fill="#4a4f63" ${st(3.5)}/>${slot(0, -126, 18, 30)}` : `${shell}${k === 'thin' ? slot(0, -80, 34, 16) : slot(0, -84, 60, 24)}`;
+const cabV = `<ellipse cx="0" cy="4" rx="46" ry="8" fill="${N}" opacity=".25"/><g ${st()}><path d="M-36-126h72v126h-72z" fill="#a9784a"/><path d="M-36-126h72v14h-72z" fill="#c3925f"/><path d="M0-112v112M-36-60h36" stroke-width="4"/><path d="M4-108l34 8v96l-34 4z" fill="#8f6238"/></g><path d="M-10-86v14M-10-46v14" ${st(5)}/><path d="M-30-104l12 18-8 14" fill="none" ${st(3)}/>`;
+const cab = spr('cab', cabV, 46);
+const chairV = `<g ${st()}><path d="M-26-46h52v10h-52z" fill="#57b880"/><path d="M-24-36v36M24-36v36M-26-46v-48h10v48" fill="none" stroke-width="6"/></g>`;
+const chair = spr('chair', chairV);
+/* ---------- 五幕 ---------- */
+const ACT = [
+  { cam: [-30, 150, 560, 460], when: '早上 7 時　樓梯頂', t: '一袋又重又漏的垃圾', d: '袋口沒有綁好，裏面還有剩飯和湯水。你要把它搬下樓梯。', short: '又重又漏的垃圾袋', hab: '住客：隔走湯水，綁好袋口',
+    a: ['一次過提走', '快，但非常重', '你咬緊牙關提起來，膝蓋和腰都很痛，湯水還弄濕了褲子。'], b: ['分兩次搬', '輕一點，但要多走一轉', '腰沒有那麼痛，但上下樓梯兩次，其他地方還未開始掃。'],
+    art: c => c === 'a' ? at(200, 440, 1.05, ha('carry', 'sad')) : c === 'b' ? at(190, 440, 1.05, ha('half')) + at(268, 440, .75, sack(0)) : at(130, 440, 1.05, ha('broom')) + at(248, 440, 1.2, sack(1)) },
+  { cam: [340, 330, 560, 460], when: '上午 9 時　斜路', t: '膠袋裏有碎玻璃', d: '碎玻璃刺穿了膠袋。沒有人把它包好，也沒有寫提示。', short: '沒有包好的碎玻璃', hab: '住客：用紙包好碎玻璃，寫上提示',
+    a: ['徒手快快拾走', '快，但危險', '玻璃割穿了手套，你的手指受傷了。包好傷口，還要繼續工作。'], b: ['圍起來，用工具清理', '安全，但很花時間', '沒有人受傷。不過半小時過去了，另一邊街又多了垃圾。'],
+    art: c => c === 'a' ? at(500, 650, 1.05, ha('hurt', 'sad')) + at(630, 742, .7, shard) : c === 'b' ? at(500, 650, 1.05, ha('tool')) + at(655, 752, .8, shard) + at(590, 752, .95, cone) + at(735, 756, .95, cone) : at(490, 645, 1.05, ha('broom', 'sad')) + at(650, 750, 1.15, glassbag) },
+  { cam: [630, 330, 560, 460], when: '中午 12 時　小食店外', t: '太陽很猛，你很累', d: '你已經工作了五小時。這條街沒有座位，也沒有地方斟水。', short: '酷熱，又沒有地方休息', hab: '店主：借一張椅子，斟一杯水', hot: 1,
+    a: ['坐在膠箱上，喝點水', '可以回氣，但工作要停下來', '你喝了水，好多了。有途人看了你一眼，掩着鼻走開。'], b: ['繼續掃，早點做完', '不停手，但天氣酷熱', '你滿頭大汗，開始頭暈，但沒有人留意到。'],
+    art: c => c === 'a' ? at(860, 772, 1.05, ha('sit')) + at(985, 770, 1, ppl('walk', 0), 'walk') : c === 'b' ? at(880, 772, 1.05, ha('sweep', 'sad')) + at(1010, 778, .9, TRASH[1]) : at(880, 772, 1.05, ha('wipe', 'sad')) },
+  { cam: [1130, 330, 560, 460], when: '下午 2 時　街角', t: '垃圾桶滿了', d: '這款舊垃圾桶，要先提起整個外殼，才能換袋。桶邊還有外賣杯，和別人丟掉的舊櫃。', short: '滿瀉的桶和桶邊的垃圾', hab: '街坊：桶滿了找另一個，大件垃圾送收集站', nobin: 1,
+    a: ['立即換袋，清理桶邊', '要提起很重的外殼', '你提起外殼，倒掉煙灰，再換上新袋。桶邊乾淨了，但舊櫃太重，要等專車來收。'], b: ['先掃完公園門口', '省力，但垃圾會留在那裏', '半小時後回來，桶邊一個杯，變成了一大堆垃圾。'],
+    art: c => at(1636, 768, 1, cab) + at(1530, 742, 1, c === 'a' ? binbag : bin('old')) + (c === 'a' ? at(1420, 772, 1.05, ha('lift', 'sad')) : c === 'b' ? at(1262, 772, 1.05, ha('broom', 'sad')) + at(1440, 778, 1, heap) : at(1290, 772, 1.05, ha('broom')) + at(1440, 776, 1, cup)) + (c === 'a' ? '' : at(1530, 640, .8, TRASH[3]) + at(1500, 644, .7, TRASH[2])) },
+  { cam: [880, 360, 560, 470], when: '下午 4 時　公園門口', t: '快要下雨了', d: '天色很暗。你發現落葉和煙頭塞住了渠口。', short: '塞住的渠口', hab: '途人：不把煙頭和垃圾丟進渠口', dark: 1,
+    a: ['趁未下雨，先清渠口', '要蹲下來慢慢挖', '大雨來了，街上沒有積水。沒有人知道，這是你的功勞。'], b: ['先掃路面，遲些才清', '省力，但雨隨時會來', '大雨沖下來，渠口塞住，垃圾都浮在水上。'],
+    art: c => c === 'a' ? at(1190, 778, 1.05, ha('squat')) + at(1070, 806, 1, grate(0)) + rain : c === 'b' ? at(1200, 772, 1.05, ha('broom', 'sad')) + flood + at(1040, 800, .9, TRASH[0]) + at(1110, 812, .8, TRASH[4]) + at(1320, 806, .9, TRASH[2]) + rain : at(1210, 772, 1.05, ha('broom')) + at(1070, 806, 1.1, grate(1)) },
+];
+/* ---------- 真實資料：每個數字都有出處，改數字要連出處一齊改 ---------- */
+const SV = '明愛勞動友善社區計劃 × 理大護理學院調查（訪問 463 位清潔工友，2022 至 2023 年）';
+const fig = (b, box = '-84 -262 178 274') => `<svg viewBox="${box}" aria-hidden="true">${b}</svg>`;
+const hbar = (rows, max, cls = '') => `<div class="hb ${cls}">${rows.map(([l, v, hot, pic = '']) => `<div>${pic}<label>${l}</label><span class="trk"><i class="${hot ? 'hot' : ''}" style="width:${v / max * 74}%"></i>${v}%</span></div>`).join('')}</div>`;
+const dot = (x, y, n) => `<circle cx="${x}" cy="${y}" r="17" fill="#c92f24" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y + 8}" text-anchor="middle" font-size="23" font-weight="800" fill="#fff">${n}</text>`;
+const body = () => fig(haV('tool') + [[-34, -140], [0, -90], [-12, -36]].map(([x, y], i) => `<g data-g="${i}">${dot(x, y, i + 1)}</g>`).join(''));
+const clock = m => { const a = m / 60 * 2 * Math.PI, x = 50 + 42 * Math.sin(a), y = 50 - 42 * Math.cos(a); return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="#e6ebf3"/><path d="M50 50V8A42 42 0 ${m > 30 ? 1 : 0} 1 ${x} ${y}z" fill="#1b7fc4"/><circle cx="50" cy="50" r="44" fill="none" stroke="${N}" stroke-width="5"/><path d="M50 8v7M92 50h-7M50 92v-7M8 50h7" stroke="${N}" stroke-width="4"/><circle cx="50" cy="50" r="4.5" fill="${N}"/></svg>`; };
+const wall = g => `<svg viewBox="0 0 110 86" aria-hidden="true"><path d="M0 0h110v62H0z" fill="#e9c08f"/><path d="M0 20h110M0 41h110M28 0v20M78 0v20M52 20v21M100 20v21M28 41v21M78 41v21" stroke="#cf9c66" stroke-width="3"/>${g ? '<path d="M10 44q8-34 20-8t18-12 16 16 18-20 18 14" fill="none" stroke="#c92f24" stroke-width="7" stroke-linecap="round"/><path d="M16 54q20-10 34 0t38-6" fill="none" stroke="#1b7fc4" stroke-width="6" stroke-linecap="round"/>' : ''}<path d="M0 62h110v24H0z" fill="#9aa3b8"/>${(g ? [[14, 72], [44, 78], [74, 70]] : [[60, 76]]).map(([x, y]) => `<path d="M${x} ${y}l16-5 5 9-16 5z" fill="#fff" stroke="${N}" stroke-width="2"/>`).join('')}</svg>`;
+const INFO = [
+  { t: '工友最常勞損的部位：膝蓋', q: '受訪工友哪裏勞損？（可以多於一處）', alt: '膝蓋 42.8%，肩膀 34%，下背 30.7%', ask: { t: '工友最常勞損哪個部位？', q: '先選一個，再看真實資料。', o: ['肩膀', '下背', '膝蓋'], ok: 2 },
+    c: () => `<div class="duo">${body()}${hbar([['<b>3</b>膝蓋', 42.8, 1], ['<b>1</b>肩膀', 34], ['<b>2</b>下背', 30.7]], 42.8)}</div>`,
+    f: [['約 28%', '的香港垃圾是廚餘。連湯水丟掉，會漏、會臭，袋也更重。'], ['1.38 公斤', '每人每天平均丟掉的垃圾。全港一天有 10,326 公噸。']], s: SV + '；環保署 2025 年廢物統計' },
+  { t: '每 5 位工友，約 1 位曾經工傷', q: '過去 12 個月，曾因工作受傷的受訪工友', alt: '每 5 位工友約有 1 位曾經工傷',
+    c: () => `<div class="ppl">${[0, 1, 2, 3, 4].map(i => `<div class="${i ? 'n' : ''}">${fig(i ? haV('tool') : haV('hurt', 'sad'))}</div>`).join('')}</div>`,
+    f: [['超過 8 成', '的受訪工友，過去一個月至少有一個部位勞損。'], ['約 42%', '的受訪工友，經常或差不多總是忍着痛工作。']], s: SV },
+  { t: '天氣越熱，越需要休息', q: '勞工處建議：清潔這類中等體力工作，在露天地方每小時休息多久？', alt: '黃色警告 15 分鐘，紅色 30 分鐘，黑色 45 分鐘',
+    c: () => `<div class="clk">${[['黃色', 15, '#ffd21f'], ['紅色', 30, '#d6322a'], ['黑色', 45, '#111']].map(([n, m, k]) => `<div>${clock(m)}<span><i style="background:${k}"></i>${n}警告</span><b>休息 ${m} 分鐘</b></div>`).join('')}</div><p class="key"><i></i>休息<i class="o"></i>工作</p>`,
+    f: [['250 至 500 毫升', '一般情況下，每小時要喝的水。更熱時要喝更多。'], ['平均 62 歲', '受訪工友的年齡。近 6 成是 61 歲以上。']], s: '勞工處《預防工作時中暑指引》工作暑熱警告（未計遮蔭等措施）；明愛 × 理大調查' },
+  [{ t: '換一次袋，要提起多重？', q: '三款街道垃圾桶，工友換袋時要提起的外殼', alt: '舊款大口桶約 6.5 公斤，2016 年細口桶約 8.5 公斤，2023 年側門桶不用提起外殼',
+    c: () => `<div class="hb w">${[['舊款大口桶', '提起外殼 → 換袋 → 放回外殼', 6.5, 'old'], ['細口桶（2016 年起）', '步驟一樣，外殼更重', 8.5, 'thin'], ['側門桶（2023 年起試用）', '開鎖開門 → 拉出垃圾袋 → 換袋', 0, 'new']].map(([l, s, v, k]) => `<div>${fig(binV(k), '-76 -158 168 166')}<label>${l}<span class="st">${s}</span></label><span class="trk">${v ? `<i class="${v > 8 ? 'hot' : ''}" style="width:${v / 8.5 * 62}%"></i>約 ${v} 公斤` : '<em>不用提起外殼</em>'}</span></div>`).join('')}</div>`,
+    f: [['一個錫紙兜', '煙灰缸固定在桶頂，倒煙頭要傾斜整個外殼。一位七旬工友想到放個錫紙兜，拿走兜就可以。'], ['新款也有難處', '有工友說：內桶較小，容易滿，垃圾又會卡在縫隙，要多清幾次。']], s: '《香港01》2019、METROPOP 2022、《獨立媒體》2024、《低聲道》2026（重量由磅換算）', tall: 1 },
+  { t: '牆上有塗鴉，亂丟的人多一倍', q: '荷蘭街頭實驗：有多少人把單車上的傳單丟在地上？', alt: '乾淨的牆 33%，有塗鴉的牆 69%',
+    c: () => hbar([['牆壁乾淨', 33, 0, wall(0)], ['牆上有塗鴉', 69, 1, wall(1)]], 69, 'w'),
+    f: [['破窗效應', '看見地方髒亂，人就更容易跟着做。一個杯，很快變成一堆。'], ['一個舊櫃', '工友一個人搬不動，又會擋路。大件垃圾要問管理處，或送到垃圾收集站。']], s: 'Keizer 等，《Science》2008 年（每組 77 人）；環保署大型垃圾單張' }],
+  { t: '最大的一場雨，是黑雨標準的兩倍多', q: '一小時下多少雨？（毫米）', alt: '黃雨 30，紅雨 50，黑雨 70，2023 年 9 月 7 日 158.1 毫米',
+    c: () => `<div class="cols">${[30, 50, 70, 158.1].map((v, i) => `<div class="col">${v}<i class="${i > 2 ? 'hot' : ''}" style="height:${v / 158.1 * 80}%"></i></div>`).join('')}</div><div class="lab"><span>黃雨</span><span>紅雨</span><span>黑雨</span><span>2023 年<br>9 月 7 日</span></div>`,
+    f: [['雨季之前', '食環署會加強清理路邊水渠的垃圾和落葉，減少水浸。'], ['10 張有 9 張', '是因為煙頭。中西區 1,188 張清潔罰單，煙頭佔 1,074 張。']], s: '香港天文台；食環署回覆中西區區議會（2024 年 12 月）及西貢區議會（2025 年 5 月）' },
+];
+/* ---------- 流程 ---------- */
+const $ = q => document.getElementById(q), P = $('panel');
+let pick = [], habits = [], step = 'intro', hist = [], ac = null, guess = 0;
+const beep = (f, d = .15, type = 'sine', v = .07, a = 0) => { try { ac ||= new AudioContext(); const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + a; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d); } catch { } };
+function meters(p, s) { for (const [k, v] of [['p', p], ['s', s]]) { const e = $('m' + k); if (!e.children.length) e.innerHTML = Array.from({ length: START }, (_, i) => `<i class="${i === GOAL - 1 ? 'g' : ''}"></i>`).join('');[...e.children].forEach((x, i) => x.classList.toggle('x', i >= v)); $('n' + k).textContent = v; } }
+const BG = {/*BG*/}, bgRect = c => { const h = c[2] === 930 ? 900 : 664, w = h * 16 / 9; return [c[0] + c[2] / 2 - w / 2, c[1] + c[3] - h, w, h]; };
+const BINAT = /<g transform="translate\(1530,742\)">[\s\S]*$/;
+function scene(cam, art, o = {}) {
+  const w = o.eve ? ['#f7a96b', '#ffe0b0'] : o.hot ? ['#ffb35c', '#ffe6b3'] : o.dark ? ['#7d8ca6', '#b8c3d0'] : ['#9fdcf0', '#e6f6ee'];
+  $('scene').setAttribute('viewBox', cam.join(' ')); const id = o.cam ? DAY[ACT.indexOf(o)].id : 'street', [bx, by, bw, bh] = bgRect(cam);
+  $('scene').innerHTML = (o.nobin || BG[id] ? backdrop().replace(BINAT, '') : backdrop()) + (BG[id] ? `<image href="${BG[id]}" x="${bx}" y="${by}" width="${bw}" height="${bh}" preserveAspectRatio="xMidYMid slice"/>` + backdrop().match(/<text[\s\S]*?<\/text>/g).join('') + (id === 'street' || id === 'drain' ? at(1530, 742, 1, bin('old')) : '') : '') + (o.dark ? '<rect x="-1600" y="-900" width="4800" height="2200" fill="#2b3a5e" opacity=".22"/>' : o.eve ? '<rect x="-1600" y="-900" width="4800" height="2200" fill="#e0702a" opacity=".13"/>' : '') + art;
+  $('s1').setAttribute('stop-color', w[0]); $('s2').setAttribute('stop-color', w[1]); $('stage').style.background = w[0];
+  $('sun').setAttribute('transform', `translate(${cam[0] + cam[2] * .8},${cam[1] + 40}) scale(${o.hot ? 1.25 : .8})`); if (o.dark) $('sun').style.opacity = 0;
+}
+const delta = (p, s) => `<div class="d">${p ? `<span class="${p > 0 ? 'up' : ''}">體力 ${p > 0 ? '＋' : '−'}${Math.abs(p)}</span>` : ''}${s ? `<span class="s">街道 −${Math.abs(s)}</span>` : ''}${!p && !s ? '<span class="up">沒有失分</span>' : ''}</div>`;
+const go = f => { hist.push(JSON.stringify([pick, habits, step])); f(); show(); };
+const street = [700, 330, 930, 500];
+function show() {
+  const n = +step[1], R = run(pick); $('goal').textContent = `目標：兩樣都有 ${GOAL} 分`; P.scrollTop = 0; P.className = step === 'end' || step === 'after' ? '' : step[0] === 'f' ? 'lite fct' : 'lite'; $('app').className = step[0] === 'f' ? 'info' : '';
+  $('dots').innerHTML = ACT.map((_, i) => `<i class="${i < pick.length ? 'on' : ''}"></i>`).join('');
+  if (step === 'intro') {
+    meters(START, START); scene(street, at(1120, 776, 1.25, ha('wave')));
+    P.innerHTML = `<h1>霞姐的一天</h1><p class="txt">「早晨！我叫霞姐，今年 62 歲，是街道清潔工友。這條街由我負責。今天，請你代我做一天。」</p><p class="txt"><b>五幕故事，每幕二選一，選完再看真實資料。</b><br>放工時，體力和街道都要有 ${GOAL} 分或以上。</p><div class="row"><button class="big" id="x">開始工作</button></div><p class="fine">霞姐是虛構人物，分數是遊戲數值；「真實資料」頁的數字都有出處。</p>`;
+    $('x').onclick = () => go(() => { step = 's0'; });
+  } else if (step[0] === 's') {
+    const A = ACT[n]; meters(R.power, R.street); scene(A.cam, A.art(), A);
+    P.innerHTML = `<p class="when">${A.when}</p><h1>${A.t}</h1><p class="txt">${A.d}</p><div class="ch">${['a', 'b'].map(k => `<button class="c" data-k="${k}"><i>${k.toUpperCase()}</i><strong>${A[k][0]}</strong><span>${A[k][1]}</span></button>`).join('')}</div>${back()}`;
+    P.querySelectorAll('.c').forEach(b => b.onclick = () => go(() => { pick.push(b.dataset.k); step = 'k' + n; }));
+  } else if (step[0] === 'k') {
+    const A = ACT[n], c = pick[n], L = R.log[n]; const [cx, cy, cw] = A.cam;
+    scene(A.cam, A.art(c) + [L.p ? [`體力 ${L.p > 0 ? '＋' : '−'}${Math.abs(L.p)}`, L.p > 0] : 0, L.s ? [`街道 −${-L.s}`, 0] : 0].filter(Boolean).map(([t, up], i) => `<text class="pop" x="${cx + cw * .77}" y="${cy + 70 + i * 56}" fill="${up ? '#2f7d4f' : '#c92f24'}">${t}</text>`).join(''), A); meters(...L.was); setTimeout(() => step === 'k' + n && meters(...L.now), 350);
+    L.p < -2 || L.s < -2 ? [220, 165].forEach((f, i) => beep(f, .3, 'square', .03, i * .17)) : beep(392, .25);
+    P.innerHTML = `<p class="when">${A.when}</p><h1>${A[c][0]}</h1><p class="txt">${A[c][2]}</p>${delta(L.p, L.s)}<div class="row"><button class="big" id="x">看看真實資料</button><button class="sub" id="bk">返回上一步</button></div>`;
+    $('x').onclick = () => go(() => { step = 'f' + n + (INFO[n].ask ? 'q' : ''); }); $('bk').onclick = undo;
+  } else if (step[0] === 'f' && step[2] === 'q') {
+    const A = ACT[n], K = INFO[n].ask; meters(R.power, R.street); scene(A.cam, A.art(pick[n]), A);
+    P.innerHTML = `<p class="when">你知道嗎？</p><h1>${K.t}</h1><div class="card qz"><p>${K.q}</p><div class="duo">${body()}<div class="ch">${K.o.map((o, i) => `<button class="c" data-g="${i}"><i>${i + 1}</i><strong>${o}</strong></button>`).join('')}</div></div></div><div class="row"><button class="sub" id="bk">返回上一步</button></div>`;
+    P.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { guess = +b.dataset.g; beep(guess === K.ok ? 659 : 392, .25); go(() => { step = 'f' + n; }); }); $('bk').onclick = undo;
+  } else if (step[0] === 'f') {
+    const A = ACT[n], pg = [INFO[n]].flat(), m = +(step[2] || 0), I = pg[m], more = m + 1 < pg.length; meters(R.power, R.street); scene(A.cam, A.art(pick[n]), A);
+    P.innerHTML = `<p class="when">${I.ask ? `真實資料　你選${guess === I.ask.ok ? '中' : ''}了：${I.ask.o[guess]}` : '你知道嗎？　真實資料'}</p><h1>${I.t}</h1><div class="card"><p>${I.q}</p><div role="img" aria-label="${I.alt}">${I.c()}</div></div><div class="fa">${I.f.map(([b, x]) => `<div><b>${b}</b>${x}</div>`).join('')}</div><p class="fine">資料來源：${I.s}</p><div class="row"><button class="big" id="x">${more ? '再看一個實驗' : n < 4 ? '下一幕' : '放工了'}</button><button class="sub" id="bk">返回上一步</button></div>`;
+    P.classList.toggle('tall', !!I.tall);
+    $('x').onclick = () => go(() => { step = more ? 'f' + n + (m + 1) : n < 4 ? 's' + (n + 1) : 'end'; }); $('bk').onclick = undo;
+  } else if (step === 'end') {
+    meters(R.power, R.street); scene(street, at(1130, 776, 1.25, ha('tired', 'sad')) + (R.street < GOAL ? at(1440, 780, 1, heap) + at(850, 780, 1, TRASH[2]) : ''), { eve: 1 });
+    P.innerHTML = `<h1>放工了：體力 ${R.power}，街道 ${R.street}</h1><p class="txt">今天有 32 種做法。<b>只靠霞姐一個人，沒有一種做法能令兩樣都有 ${GOAL} 分。</b></p><p class="txt"><b>請街坊改變 ${PICK} 個習慣，你會選哪些？</b></p><p class="lg">失去：<i></i>體力<i class="s"></i>街道</p><div class="list">${ACT.map((A, i) => { const L = R.log[i], bars = '<i></i>'.repeat(Math.max(0, -L.p)) + '<i class="s"></i>'.repeat(Math.max(0, -L.s)); return `<button class="r ${habits.includes(DAY[i].id) ? 'on' : ''}" data-h="${DAY[i].id}" aria-pressed="${habits.includes(DAY[i].id)}"><strong>${A.hab}</strong><em>${A.short}</em><span class="bars">${bars}</span></button>`; }).join('')}</div><div class="row"><button class="big" id="x" ${habits.length === PICK ? '' : 'disabled'}>${habits.length === PICK ? '再過這一天' : `還要選 ${PICK - habits.length} 個`}</button><button class="sub" id="bk">返回上一步</button></div>`;
+    P.querySelectorAll('.r').forEach(b => b.onclick = () => { const h = b.dataset.h, y = P.scrollTop; habits = habits.includes(h) ? habits.filter(x => x !== h) : [...habits, h].slice(-PICK); beep(523, .1); show(); P.scrollTop = y; });
+    $('x').onclick = () => go(() => { step = 'after'; }); $('bk').onclick = undo;
+  } else {
+    const B = run(pick, habits), f = L => [L.p ? `體力${L.p > 0 ? '＋' : '−'}${Math.abs(L.p)}` : '', L.s ? `街道−${-L.s}` : ''].filter(Boolean).join(' ') || '不失分';
+    meters(R.power, R.street); setTimeout(() => step === 'after' && meters(B.power, B.street), 600); const ids = DAY.map(d => d.id), any = ids.some((x, i) => ids.slice(i + 1).some(y => run(pick, [x, y]).ok));
+    const who = { soup: ['home', 850], glass: ['home', 850], heat: ['shop', 965], bin: ['walk', 1290], drain: ['walk', 1290] }, seen = {}; habits.forEach(h => { seen[who[h][0]] = who[h][1]; });
+    scene(street, Object.keys(seen).map(k => at(seen[k], 772, 1.12, ppl(k, 1), 'fx')).join('') + (habits.includes('heat') ? at(1040, 778, 1.1, chair, 'fx') : '') + at(1130, 778, 1.25, B.ok ? ha('wave') : ha('broom', 'sad')) + (B.street < GOAL ? at(1440, 780, .9, heap) : ''), { eve: 1 });
+    B.ok ? [523, 659, 784, 1047].forEach((q, i) => beep(q, .3, 'triangle', .08, .6 + i * .13)) : beep(330, .3);
+    const low = B.power < GOAL && B.street < GOAL ? '兩樣都' : B.power < GOAL ? '體力' : '街道';
+    P.innerHTML = `<h1>${B.ok ? `體力 ${B.power}，街道 ${B.street}，準時放工！` : `體力 ${B.power}，街道 ${B.street}，還差一點`}</h1><p class="txt">${B.ok ? '你的做法一樣，今次不同的是：<b>街坊也出了一分力。</b>' : any ? `${low}未夠 ${GOAL} 分。看看哪一幕失分最多，再請另一位街坊幫忙。` : `${low}未夠 ${GOAL} 分。重新做一天，今次想想：怎樣先照顧好自己？`}</p><div class="list">${ACT.map((A, i) => { const c = habits.includes(DAY[i].id); return `<div class="r ${c ? 'ok' : ''}"><strong>${A.short}</strong>${c ? `<em>${A.hab}</em>` : ''}<span class="ar">${c ? `${f(R.log[i])}<br>→ ${f(B.log[i])}` : f(B.log[i])}</span></div>`; }).join('')}</div>${B.ok ? '<div class="know"><b>想一想</b>今天回家，你可以先改變哪一個習慣？服務日見到工友，你想跟他說甚麼？</div>' : ''}<div class="row">${B.ok ? '<button class="big" id="re">再玩一次</button><button class="sub" id="ch">換兩個習慣</button>' : any ? '<button class="big" id="ch">換兩個習慣</button><button class="sub" id="re">重新做一天</button>' : '<button class="big" id="re">重新做一天</button><button class="sub" id="ch">換兩個習慣</button>'}</div>`;
+    $('re').onclick = () => { pick = []; habits = []; hist = []; step = 's0'; show(); }; $('ch').onclick = () => { habits = []; step = 'end'; show(); };
+  }
+}
+const back = () => hist.length > 1 ? `<button class="sub" id="bk" onclick="this.dispatchEvent(new CustomEvent('undo',{bubbles:true}))">返回上一步</button>` : '';
+function undo() { if (!hist.length) return;[pick, habits, step] = JSON.parse(hist.pop()); show(); }
+P.addEventListener('undo', undo);
+addEventListener('keydown', e => { if (e.repeat) return; const k = e.key.toLowerCase(); if (step[0] === 's' && (k === 'a' || k === 'b')) P.querySelector(`[data-k=${k}]`)?.click(); else if (step[2] === 'q' && '123'.includes(k)) P.querySelector(`button[data-g="${k - 1}"]`)?.click(); else if (['pagedown', 'arrowright'].includes(k)) { const x = $('x'); if (x && !x.disabled) x.click(); } });
+if (!document.documentElement.requestFullscreen) $('full').hidden = true;
+$('full').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => { });
+show();
+</script></body></html>

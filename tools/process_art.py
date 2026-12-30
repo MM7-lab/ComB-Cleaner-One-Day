@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""將 art-raw/ 嘅 AI 原圖變成遊戲用嘅圖，放入 art/。
+  bg-<名>.png            → art/bg-<名>.webp（背景，裁成 16:9、闊 2048）
+  people-a / people-b / objects.png → 逐格裁開、去 #FF00FF 底 → art/<物件>.webp
+用法：python3 tools/process_art.py [art-raw 資料夾] [art 資料夾]　需要 pillow、numpy。"""
+import json, pathlib, sys
+import numpy as np
+from PIL import Image
+R = pathlib.Path(__file__).resolve().parent.parent
+raw = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else R / 'art-raw'
+out = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else R / 'art'; out.mkdir(exist_ok=True)
+sheets = json.loads((R / 'tools/cells.json').read_text(encoding='utf8'))
+def cover(im, asp=16 / 9):
+    w, h = im.size
+    if abs(w / h - asp) > .06: print(f'  ⚠ 比例 {w}x{h} 唔係 16:9，會裁走邊位')
+    nw, nh = (round(h * asp), h) if w / h > asp else (w, round(w / asp))
+    return im.crop(((w - nw) // 2, (h - nh) // 2, (w - nw) // 2 + nw, (h - nh) // 2 + nh))
+def key(im):
+    a = np.asarray(im.convert('RGB')).astype(float)
+    edge = np.concatenate([a[:6].reshape(-1, 3), a[-6:].reshape(-1, 3)]); k = np.median(edge, 0)      # AI 嘅洋紅未必啱啱 FF00FF
+    if min(k[0], k[2]) - k[1] < 120: print('  ⚠ 底色唔似洋紅', k)
+    full = min(k[0], k[2]) - k[1]; m = np.minimum(a[..., 0], a[..., 2]) - a[..., 1]
+    al = 1 - np.clip((m - full * .22) / (full * .6), 0, 1)
+    c = np.where(al[..., None] > .02, (a - (1 - al[..., None]) * k) / np.maximum(al[..., None], .02), 0)
+    spill = np.maximum(np.minimum(c[..., 0], c[..., 2]) - c[..., 1] - 25, 0) * (al < .98); c[..., 0] -= spill; c[..., 2] -= spill
+    return Image.fromarray(np.dstack([np.clip(c, 0, 255), al * 255]).astype('uint8'), 'RGBA')
+for f in sorted(raw.glob('*.png')) + sorted(raw.glob('*.jpg')) + sorted(raw.glob('*.webp')):
+    im = cover(Image.open(f).convert('RGB')); n = f.stem
+    if n.startswith('bg-'):
+        im.resize((2048, 1152), Image.LANCZOS).save(out / f'{n}.webp', quality=82, method=6); print(n, '→ 背景')
+    elif n in sheets:
+        s = sheets[n]; k = key(im); W, H = k.size; cw, ch = W / s['cols'], H / s['rows']
+        for i, c in enumerate(s['cells']):
+            x, y = i % s['cols'], i // s['cols']; g = k.crop((round(x * cw), round(y * ch), round(x * cw + cw), round(y * ch + ch)))
+            al = np.asarray(g)[..., 3]; edge = max((al[:, :3] > 60).mean(), (al[:, -3:] > 60).mean(), (al[:3] > 60).mean(), (al[-3:] > 60).mean()); fill = (al > 60).mean()
+            if edge > .01: print(f"  ⚠ {c['k']} 掂到格邊，可能過咗界")
+            if fill < .02: print(f"  ⚠ {c['k']} 差唔多係空格")
+            if g.height > 640: g = g.resize((round(g.width * 640 / g.height), 640), Image.LANCZOS)
+            g.save(out / f"{c['k']}.webp", quality=88, method=6)
+        print(n, '→', len(s['cells']), '件')
+    else: print('略過（檔名唔啱）', f.name)

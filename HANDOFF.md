@@ -1,0 +1,115 @@
+# HANDOFF：《霞姐的一天》插畫升級
+
+俾 AGY（Antigravity）同 Claude 睇嘅長期規格。每次開工先讀晒呢份。
+
+## 1. 呢隻係咩
+- 小學五年級堂上用嘅故事遊戲。學生代街道清潔工友霞姐做一日，五幕、每幕二選一。
+- 主要喺課室大電視全班玩，亦要喺 iPad 同手機開到。
+- 而家全部係 SVG 平面插畫。目標：換做溫暖嘅水彩繪本風格，令學生更有共鳴。
+
+## 2. 分工
+| 角色 | 做咩 |
+|---|---|
+| Tommy | 逐批批准、決定合唔合併 |
+| AGY | 只出圖，放入 `art-raw/` |
+| Claude | 規格、裁圖、放入遊戲、驗收、改 code |
+
+## 3. 規矩
+1. 喺 branch `agy-art` 做。唔好掂 `main`，唔好合併，唔好 force push。
+2. AGY 只可以新增或更新 `art-raw/` 嘅圖同本檔第 7 節進度表。唔好改 `src/`、`tools/`、`refs/`、`art/`、`index.html`。
+3. 每次只做一批。做完 push 就停，等 Tommy 批准先做下一批。
+4. 圖入面唔好有文字、商標、水印、機構標誌、真人樣貌。招牌留空，遊戲會自己加字。
+5. 撞到限額或者出唔到，就喺進度表寫「撞限額」，push 完就停。唔好用其他圖頂替。唔好用另外收費嘅 API。
+6. 呢個 repo 可能係公開。唔好放學校名、學生或者工友資料。
+
+## 4. 統一風格（全部圖都要一致）
+- 水彩加幼細深藍色手繪線，兒童繪本感覺，乾淨、溫暖、唔好太多細碎筆觸。
+- 香港舊區街道。顏色跟參考圖：橙 `#FF8A1F`、深藍 `#1F3262`、珊瑚紅 `#F2937C`、薄荷綠 `#8ED1BD`、暖黃 `#F7C95C`。
+- 霞姐：62 歲女工友，灰白短髮、草帽有橙色帽邊、橙色反光背心黃色條、米白長袖衫、深藍褲、藍手套。樣子和善有尊嚴，唔好畫到可憐、污糟或者滑稽。
+- 光線由右上方嚟。
+
+## 5. 檔案規格
+| 項目 | 要求 |
+|---|---|
+| 格式 | PNG，16:9 橫向 |
+| 大細 | 闊 2048 或以上（最好 2752×1536） |
+| 位置 | `art-raw/`，檔名要同參考圖一樣 |
+| 參考圖 | `refs/` 同名檔案，一定要連圖俾模型，唔好淨係靠文字 |
+
+**背景圖（`bg-*.png`）**：建築、檔口、樹、公園拱門、樓梯、地面線嘅位置同大細要同參考圖一樣。唔好加人、動物、車、垃圾桶、垃圾。
+
+**夾埋圖（`people-a`、`people-b`、`objects`）**：
+- 純 `#FF00FF` 平塗底，冇漸變、冇陰影、冇格線、冇字。
+- 每件物品留喺自己嗰格嘅原位，大細、姿勢、方向跟參考圖。唔好掂到隔籬格。
+- 物品本身唔好用洋紅或者粉紫色，否則去底會穿窿。
+
+| 檔案 | 格 | 由左到右、由上到下 |
+|---|---|---|
+| people-a | 4×2 | 揮手、企定微笑、企定辛苦、抱住重垃圾袋、單手拎袋、手指受傷有膠布、用長柄鏟、抹汗 |
+| people-b | 4×2 | 坐膠箱飲水、提起垃圾桶外殼、踎低清渠口、攰到坐低、婆婆揮手、店主揮手、途人企定、途人揮手 |
+| objects | 4×4 | 漏湯水垃圾袋、垃圾袋、有碎玻璃嘅膠袋、碎玻璃、雪糕筒、打開咗嘅垃圾內袋、橙色街道垃圾桶、爛舊櫃、椅子、乾淨渠口、有落葉同煙頭嘅渠口、外賣杯、紙巾團、外賣盒、珊瑚色細垃圾袋、汽水罐 |
+
+## 6. Prompt（英文俾模型用，連參考圖一齊）
+
+### 背景通用
+```
+Repaint the attached reference image as a warm watercolor children's picture-book illustration with thin dark-navy hand-drawn outlines. Old Hong Kong neighbourhood street.
+STRICT LAYOUT: keep every building, window grid, awning, blank shop sign, tree, park arch, staircase, railing, shutter and ground line at exactly the same position and size as the reference. Do not crop, zoom or shift the camera.
+Do NOT add people, animals, vehicles, rubbish bins or litter. Leave all signs blank. No text, letters, logos or watermark.
+Keep the lowest quarter (pavement) simple and light so characters can be placed there later.
+Palette: orange #FF8A1F, navy #1F3262, coral #F2937C, mint #8ED1BD, warm yellow #F7C95C. Soft light from the upper right. 16:9, 2K or larger.
+```
+每張加一句：
+| 檔案 | 加 |
+|---|---|
+| bg-heat | `Midday, strong hot sun, warm sky.` |
+| bg-street | `Clear pleasant daytime.` |
+| bg-soup | `Early morning, soft golden light, stone wall with banyan roots.` |
+| bg-glass | `Morning, sloping street beside stairs.` |
+| bg-bin | `Afternoon, street corner beside a yellow building.` |
+| bg-drain | `Late afternoon just before rain, grey clouds, still readable colours.` |
+
+### 人物（people-a、people-b）
+```
+Repaint this character sheet as warm watercolor children's picture-book characters with thin dark-navy outlines, matching the style of the attached approved background.
+Keep the 4 columns x 2 rows layout. Each figure stays in its own cell at the same position, size, pose and facing direction as the reference, with nothing crossing into the next cell.
+The cleaner in the straw hat must be the SAME woman in every cell: 62 years old, short silver-grey hair, straw hat with an orange band, orange hi-vis vest with yellow stripes, cream long sleeves, navy trousers, blue gloves. Kind and dignified, never pitiful or comical.
+Keep each facial expression from the reference (smiling or tired with sweat drops).
+Background must be perfectly flat pure magenta #FF00FF. No shadows, gradient, grid lines, text or watermark. Never use magenta or pink-purple on the figures. 16:9, 2K or larger.
+```
+
+### 物件（objects）
+```
+Repaint this object sheet as warm watercolor children's picture-book objects with thin dark-navy outlines, matching the style of the attached approved background.
+Keep the 4 columns x 4 rows layout. Each object stays centred in its own cell at the same position, size and angle as the reference, with clear space around it.
+Background must be perfectly flat pure magenta #FF00FF. No shadows, gradient, grid lines, text, brand names or watermark. Never use magenta or pink-purple on the objects. 16:9, 2K or larger.
+```
+
+## 7. 分批同進度
+只有 Tommy 喺對話批准咗，Claude 先會將下一批改做「待做」。
+
+| 批 | 內容 | 狀態 | AGY 備註（用咗咩模型、解像度、有咩未搞掂） |
+|---|---|---|---|
+| 1 | `bg-heat.png`，定風格 | 待做 | |
+| 2 | `people-a.png`，定霞姐個樣 | 鎖住 | |
+| 3 | `people-b.png`、`objects.png` | 鎖住 | |
+| 4 | `bg-street`、`bg-soup`、`bg-glass`、`bg-bin`、`bg-drain` | 鎖住 | |
+
+## 8. Claude 驗收
+- [ ] 只改咗 `art-raw/` 同第 7 節
+- [ ] 16:9、闊 2048 或以上
+- [ ] `python3 tools/check_art.py`：同參考圖疊埋，結構線對得準，最佳偏移喺 6/1280 以內
+- [ ] 冇字、冇商標、冇多餘人物或物件
+- [ ] `python3 tools/process_art.py`：冇過界、冇空格、冇洋紅邊
+- [ ] `python3 tools/build.py` 後喺六個尺寸玩一次（`python3 tools/play_test.py`），字同人物睇得清楚
+- [ ] 霞姐每格都係同一個人，表情啱情節
+- [ ] 成個 `index.html` 細過 8 MB
+
+## 9. Claude 用嘅指令
+```
+python3 tools/process_art.py   # art-raw → art
+python3 tools/build.py         # src + art → index.html
+python3 tools/play_test.py     # 實玩同截圖
+python3 tools/export_refs.py   # 只有改咗 src/ 畫法先要
+```
+改咗遊戲文字，`build.py` 會報缺字，要由 Claude 重新出字型 `src/fonts.css`。
