@@ -90,8 +90,8 @@ Background must be perfectly flat pure magenta #FF00FF. No shadows, gradient, gr
 
 | 批 | 內容 | 狀態 | AGY 備註（用咗咩模型、解像度、有咩未搞掂） |
 |---|---|---|---|
-| 1 | `bg-heat.png`，定風格 | 待批准 | 模型：Antigravity 內置 `generate_image`（Nano Banana）；解像度：`1344×756`（16:9，工具原生輸出 JPG，已原像素轉存 PNG）；出圖次數：1 次（對照 `refs/bg-heat.png` 結構偏移 `(0,0)/1280`，無多餘物件／文字，招牌留空）；未搞掂：工具原生闊度為 1344px（無解像度參數可選 2K+），未達 ≥2048 要求，未作人工放大，待 Tommy／Claude 驗收決定 |
-| 2 | `people-a.png`，定霞姐個樣 | 鎖住 | |
+| 1 | `bg-heat.png`，定風格 | 完成（Tommy 2026-12-30 批准） | 模型：Antigravity 內置 `generate_image`（Nano Banana）；解像度：`1344×756`（16:9，工具原生輸出 JPG，已原像素轉存 PNG）；出圖次數：1 次（對照 `refs/bg-heat.png` 結構偏移 `(0,0)/1280`，無多餘物件／文字，招牌留空）；未搞掂：工具原生闊度為 1344px（無解像度參數可選 2K+），未達 ≥2048 要求，未作人工放大，待 Tommy／Claude 驗收決定 |
+| 2 | `people-a.png`，定霞姐個樣 | 待做 | |
 | 3 | `people-b.png`、`objects.png` | 鎖住 | |
 | 4 | `bg-street`、`bg-soup`、`bg-glass`、`bg-bin`、`bg-drain` | 鎖住 | |
 
@@ -105,12 +105,15 @@ Background must be perfectly flat pure magenta #FF00FF. No shadows, gradient, gr
 - [ ] 霞姐每格都係同一個人，表情啱情節
 - [ ] 成個 `index.html` 細過 8 MB
 
+### 已批准嘅風格樣板
+`art-raw/bg-heat.png`。之後每次出圖，除咗同名參考圖，都要連呢張一齊俾模型做風格參考。
+
 ### 第 1 批驗收（Claude）
 - 範圍啱：只改咗 `art-raw/bg-heat.png` 同進度表，`main` 冇郁。
 - 對位：分 18 區同參考圖比較，全部零偏移。冇字、冇商標、冇多餘人物或物件。
 - 解像度 1344×756 接受，見第 5 節。
 - Claude 執咗自己嗰邊三樣：高身畫面頂部天空接口、底部幼線、細手機兩側接口；`refs/bg-soup.png` 影闊咗。
-- 建議批准，等 Tommy 決定。
+- Tommy 已批准。
 
 ## 9. Claude 用嘅指令
 ```
