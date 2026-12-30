@@ -90,7 +90,7 @@ Background must be perfectly flat pure magenta #FF00FF. No shadows, gradient, gr
 
 | 批 | 內容 | 狀態 | AGY 備註（用咗咩模型、解像度、有咩未搞掂） |
 |---|---|---|---|
-| 1 | `bg-heat.png`，定風格 | 待做 | |
+| 1 | `bg-heat.png`，定風格 | 進行中 | |
 | 2 | `people-a.png`，定霞姐個樣 | 鎖住 | |
 | 3 | `people-b.png`、`objects.png` | 鎖住 | |
 | 4 | `bg-street`、`bg-soup`、`bg-glass`、`bg-bin`、`bg-drain` | 鎖住 | |
