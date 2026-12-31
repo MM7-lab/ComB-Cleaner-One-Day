@@ -11,7 +11,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 b,strong,h1,h2{font-weight:800}[hidden]{display:none!important}h1,h2,p{margin:0}
 #app{height:100%;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1.45fr) minmax(0,1fr)}
 header{grid-column:1/3;background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:.3em 1.6em;padding:.55em 1em}
-.m{display:flex;align-items:center;gap:.5em;font-size:1.2em;font-weight:800;white-space:nowrap}.m b{min-width:1.3em;text-align:right;font-size:1.25em;line-height:1}
+.m{display:flex;align-items:center;gap:.5em;font-size:1.2em;font-weight:800;white-space:nowrap}.m b{min-width:2.7em;text-align:right;font-size:1.25em;line-height:1}
 .pp{display:flex;gap:.2em}.pp i{width:1.05em;height:1.05em;border-radius:50%;background:var(--or);box-shadow:inset 0 0 0 .13em #fff;transition:background .5s,opacity .5s}.pp.s i{background:#6fd0ea;border-radius:.28em}.pp i.x{background:none;opacity:.5}.pp i.g{margin-right:.55em;position:relative}.pp i.g::after{content:"";position:absolute;left:1.27em;top:-.2em;height:1.45em;width:.14em;background:#ffe08a}
 #goal{font-size:.95em;color:#ffe08a}#dots{margin-left:auto;display:flex;gap:.35em}#dots i{width:.8em;height:.8em;border-radius:50%;background:#ffffff35}#dots i.on{background:var(--or)}
 #full{width:44px;height:44px;border-radius:50%;background:#ffffff1f;display:grid;place-items:center;color:#fff}#full svg{width:24px}
@@ -45,17 +45,17 @@ header{grid-column:1/3;background:var(--ink);color:#fff;display:flex;flex-wrap:w
 .fx{animation:fi .7s backwards}@keyframes fi{from{opacity:0;transform:translateY(24px)}}.sweep{transform-box:fill-box;transform-origin:40% 0;animation:sw .45s infinite alternate ease-in-out}@keyframes sw{from{transform:rotate(-16deg)}to{transform:rotate(22deg)}}
 .rock{transform-box:fill-box;transform-origin:50% 100%;animation:rk .5s infinite alternate ease-in-out}@keyframes rk{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
 .drip{animation:dr 1.3s infinite ease-in}@keyframes dr{from{transform:translateY(-14px);opacity:1}to{transform:translateY(16px);opacity:0}}.drip.b{animation-delay:.6s}
-.sweat{animation:dr 1.5s infinite}.rain{animation:ra .5s infinite linear}@keyframes ra{to{transform:translate(-24px,160px)}}.walk{animation:wa 5s forwards linear}@keyframes wa{to{transform:translateX(330px)}}
+.sweat{animation:dr 1.5s infinite}.rain{animation:ra .5s infinite linear}@keyframes ra{to{transform:translate(-24px,160px)}}.walk{animation:wa 4s forwards ease-out}@keyframes wa{to{transform:translateX(128px)}}
 .wv{transform-box:fill-box;transform-origin:0 100%;animation:wv .4s infinite alternate ease-in-out}@keyframes wv{from{transform:rotate(-12deg)}to{transform:rotate(16deg)}}
-.pop{font-weight:800;font-size:46px;text-anchor:middle;stroke:#fff;stroke-width:10;paint-order:stroke;animation:up 2.4s forwards}@keyframes up{0%{opacity:0;transform:translateY(30px)}15%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-40px)}}
+.pop{font-weight:800;font-size:38px;text-anchor:end;stroke:#fff;stroke-width:10;paint-order:stroke;animation:up 2.4s forwards}@keyframes up{0%{opacity:0;transform:translateY(30px)}15%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-40px)}}
 @media(min-width:900px) and (min-aspect-ratio:5/4){:root{--u:clamp(13px,min(1.06vw,1.92vh),62px)}#panel{font-size:1.06em}#panel.lite{font-size:1.38em;padding:1em 1.15em}#panel.fct{font-size:1.36em;padding:.8em 1em;gap:.65em}#panel.fct.tall{font-size:1.19em;gap:.55em}#app.info{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
 @media(max-width:899px),(max-aspect-ratio:5/4){:root{--u:clamp(13px,2.35vw,28px)}#panel{padding-bottom:0!important}.row{position:sticky;bottom:0;background:var(--paper);padding:.5em 0 .8em}.fine{padding-bottom:.6em}.m{font-size:1.05em}#full{margin-left:.2em}#app{grid-template:auto minmax(0,34fr) minmax(0,66fr)/minmax(0,1fr)}header{grid-column:1}#panel{padding:1em 1.2em;gap:.7em}#app.info{grid-template-rows:auto minmax(0,20fr) minmax(0,80fr)}}
-@media(min-width:561px) and (max-width:899px),(min-width:561px) and (max-aspect-ratio:5/4){#panel:not(.lite){font-size:.84em}#panel.fct.tall{font-size:.93em}header{gap:.3em 1em}#goal{font-size:.85em}}
-@media(max-width:560px){#full{display:none!important}header{padding:.4em .8em;gap:.15em 1em}.m{font-size:1.05em}h1{font-size:1.75em}.txt{font-size:1.2em}.know{font-size:1.1em;padding:.7em .9em}#panel{padding:.8em 1em;gap:.6em}.c{padding:.6em .8em}.c strong{font-size:1.3em}.list{gap:.35em}.r{padding:.35em .7em;min-height:44px}#goal{order:4}#panel.fct{font-size:1em;gap:.5em;padding:.7em .9em}#panel.fct h1{font-size:1.55em}.duo svg{height:9.4em}.cols{height:7.5em}.ppl svg{height:7em}.clk svg{height:5.4em}.hb{gap:.3em}.fa{gap:.5em}.fa div{padding:.5em .65em;font-size:1em}.fa b{font-size:1.25em}.card{padding:.65em .8em;gap:.45em}}
+@media(min-width:561px) and (max-width:899px),(min-width:561px) and (max-aspect-ratio:5/4){#panel:not(.lite){font-size:.84em}#panel.fct.tall{font-size:.93em}header{gap:.3em 1em}.m{font-size:.9em}#goal{font-size:.85em}}
+@media(max-width:560px){#full{display:none!important}header{padding:.4em .8em;gap:.15em 1em}.m{font-size:.98em}h1{font-size:1.75em}.txt{font-size:1.2em}.know{font-size:1.1em;padding:.7em .9em}#panel{padding:.8em 1em;gap:.6em}.c{padding:.6em .8em}.c strong{font-size:1.3em}.list{gap:.35em}.r{padding:.35em .7em;min-height:44px}.r .ar{font-size:1em}#goal{order:4}#panel.fct{font-size:1em;gap:.5em;padding:.7em .9em}#panel.fct h1{font-size:1.55em}.duo svg{height:9.4em}.cols{height:7.5em}.ppl svg{height:7em}.clk svg{height:5.4em}.hb{gap:.3em}.fa{gap:.5em}.fa div{padding:.5em .65em;font-size:1em}.fa b{font-size:1.25em}.card{padding:.65em .8em;gap:.45em}}
 @media(max-width:560px) and (max-height:760px){#panel.fct{font-size:.88em}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pop{opacity:1}}
 </style></head><body>
-<div id="app"><header><div class="m">體力 <span class="pp" id="mp"></span><b id="np"></b></div><div class="m">街道 <span class="pp s" id="ms"></span><b id="ns"></b></div><div id="goal"></div><div id="dots"></div><button id="full" aria-label="全螢幕"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></header>
+<div id="app"><header><div class="m">體力 <span class="pp" id="mp"></span><b id="np"></b></div><div class="m">街道整潔度 <span class="pp s" id="ms"></span><b id="ns"></b></div><div id="goal"></div><div id="dots"></div><button id="full" aria-label="全螢幕"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></header>
 <main id="stage"><svg id="scene" preserveAspectRatio="xMidYMax meet" role="img" aria-label="舊區街道"></svg></main><section id="panel" aria-live="polite"></section></div>
 <script type="module">
 /*RULES*/
@@ -119,7 +119,7 @@ const ACT = [
     art: c => c === 'a' ? at(500, 650, 1.05, ha('hurt', 'sad')) + at(630, 742, .7, shard) : c === 'b' ? at(500, 650, 1.05, ha('tool')) + at(655, 752, .8, shard) + at(590, 752, .95, cone) + at(735, 756, .95, cone) : at(490, 645, 1.05, ha('broom', 'sad')) + at(650, 750, 1.15, glassbag) },
   { cam: [630, 330, 560, 460], when: '中午 12 時　小食店外', t: '太陽很猛，你很累', d: '你已經工作了五小時。這條街沒有座位，也沒有地方斟水。', short: '酷熱，又沒有地方休息', hab: '店主：借一張椅子，斟一杯水', hot: 1,
     a: ['坐在膠箱上，喝點水', '可以回氣，但工作要停下來', '你喝了水，好多了。有途人看了你一眼，掩着鼻走開。'], b: ['繼續掃，早點做完', '不停手，但天氣酷熱', '你滿頭大汗，開始頭暈，但沒有人留意到。'],
-    art: c => c === 'a' ? at(860, 772, 1.05, ha('sit')) + at(985, 770, 1, ppl('walk', 0), 'walk') : c === 'b' ? at(880, 772, 1.05, ha('sweep', 'sad')) + at(1010, 778, .9, TRASH[1]) : at(880, 772, 1.05, ha('wipe', 'sad')) },
+    art: c => c === 'a' ? at(860, 772, 1.05, ha('sit')) + at(985, 770, 1, `<g class="rock">${ppl('walk', 0)}</g>`, 'walk') : c === 'b' ? at(880, 772, 1.05, ha('sweep', 'sad')) + at(1010, 778, .9, TRASH[1]) : at(880, 772, 1.05, ha('wipe', 'sad')) },
   { cam: [1130, 330, 560, 460], when: '下午 2 時　街角', t: '垃圾桶滿了', d: '這款舊垃圾桶，要先提起整個外殼，才能換袋。桶邊還有外賣杯，和別人丟掉的舊櫃。', short: '滿瀉的桶和桶邊的垃圾', hab: '街坊：桶滿了找另一個，大件垃圾送收集站', nobin: 1,
     a: ['立即換袋，清理桶邊', '要提起很重的外殼', '你提起外殼，倒掉煙灰，再換上新袋。桶邊乾淨了，但舊櫃太重，要等專車來收。'], b: ['先掃完公園門口', '省力，但垃圾會留在那裏', '半小時後回來，桶邊一個杯，變成了一大堆垃圾。'],
     art: c => at(1636, 768, 1, cab) + at(1530, 742, 1, c === 'a' ? binbag : bin('old')) + (c === 'a' ? at(1420, 772, 1.05, ha('lift', 'sad')) : c === 'b' ? at(1262, 772, 1.05, ha('broom', 'sad')) + at(1440, 778, 1, heap) : at(1290, 772, 1.05, ha('broom')) + at(1440, 776, 1, cup)) + (c === 'a' ? '' : at(1530, 640, .8, TRASH[3]) + at(1500, 644, .7, TRASH[2])) },
@@ -159,7 +159,10 @@ const INFO = [
 const $ = q => document.getElementById(q), P = $('panel');
 let pick = [], habits = [], step = 'intro', hist = [], ac = null, guess = 0;
 const beep = (f, d = .15, type = 'sine', v = .07, a = 0) => { try { ac ||= new AudioContext(); const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + a; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d); } catch { } };
-function meters(p, s) { for (const [k, v] of [['p', p], ['s', s]]) { const e = $('m' + k); if (!e.children.length) e.innerHTML = Array.from({ length: START }, (_, i) => `<i class="${i === GOAL - 1 ? 'g' : ''}"></i>`).join('');[...e.children].forEach((x, i) => x.classList.toggle('x', i >= v)); $('n' + k).textContent = v; } }
+const pc = n => Math.abs(n) / START * 100 + '%';
+function meters(p, s) { for (const [k, v] of [['p', p], ['s', s]]) { const e = $('m' + k); if (!e.children.length) e.innerHTML = Array.from({ length: START }, (_, i) => `<i class="${i === GOAL - 1 ? 'g' : ''}"></i>`).join('');[...e.children].forEach((x, i) => x.classList.toggle('x', i >= v)); $('n' + k).textContent = pc(v); }
+  const gap = [['體力', p], ['整潔度', s]].filter(([, v]) => v < GOAL).map(([n, v]) => `${n}差 ${pc(GOAL - v)}`).join('，');
+  $('goal').textContent = gap ? `目標 ${pc(GOAL)}：${gap}` : step === 'after' ? `兩樣都有 ${pc(GOAL)}！` : `目標：兩樣都有 ${pc(GOAL)}`; }
 const KIND = {/*KIND*/}, PHOTO = {/*PHOTO*/}, BG = {/*BG*/}, TOP = {/*TOP*/}, bgRect = c => { const h = c[2] === 930 ? 900 : c[0] < 0 ? 760 : 664, w = h * 16 / 9; return [c[0] + c[2] / 2 - w / 2, c[1] + c[3] - h, w, h]; };
 const BINAT = /<g transform="translate\(1530,742\)">[\s\S]*$/;
 function scene(cam, art, o = {}) {
@@ -171,15 +174,15 @@ function scene(cam, art, o = {}) {
   $('s1').setAttribute('stop-color', w[0]); $('s2').setAttribute('stop-color', w[1]); $('stage').style.background = w[0];
   $('sun').setAttribute('transform', `translate(${cam[0] + cam[2] * .8},${cam[1] + 40}) scale(${o.hot ? 1.25 : .8})`); if (o.dark) $('sun').style.opacity = 0;
 }
-const delta = (p, s) => `<div class="d">${p ? `<span class="${p > 0 ? 'up' : ''}">體力 ${p > 0 ? '＋' : '−'}${Math.abs(p)}</span>` : ''}${s ? `<span class="s">街道 −${Math.abs(s)}</span>` : ''}${!p && !s ? '<span class="up">沒有失分</span>' : ''}</div>`;
+const delta = (p, s) => `<div class="d">${p ? `<span class="${p > 0 ? 'up' : ''}">體力 ${p > 0 ? '＋' : '−'}${pc(p)}</span>` : ''}${s ? `<span class="s">街道整潔度 −${pc(s)}</span>` : ''}${!p && !s ? '<span class="up">沒有損失</span>' : ''}</div>`;
 const go = f => { hist.push(JSON.stringify([pick, habits, step])); f(); show(); };
 const street = [700, 330, 930, 500];
 function show() {
-  const n = +step[1], R = run(pick); $('goal').textContent = `目標：兩樣都有 ${GOAL} 分`; P.scrollTop = 0; P.className = step === 'end' || step === 'after' ? '' : step[0] === 'f' ? 'lite fct' : 'lite'; $('app').className = step[0] === 'f' ? 'info' : '';
+  const n = +step[1], R = run(pick); P.scrollTop = 0; P.className = step === 'end' || step === 'after' ? '' : step[0] === 'f' ? 'lite fct' : 'lite'; $('app').className = step[0] === 'f' ? 'info' : '';
   $('dots').innerHTML = ACT.map((_, i) => `<i class="${i < pick.length ? 'on' : ''}"></i>`).join('');
   if (step === 'intro') {
     meters(START, START); scene(street, at(1120, 776, 1.25, ha('wave')));
-    P.innerHTML = `<h1>霞姐的一天</h1><p class="txt">「早晨！我叫霞姐，今年 62 歲，是街道清潔工友。這條街由我負責。今天，請你代我做一天。」</p><p class="txt"><b>五幕故事，每幕二選一，選完再看真實資料。</b><br>放工時，體力和街道都要有 ${GOAL} 分或以上。</p><div class="row"><button class="big" id="x">開始工作</button></div><p class="fine">霞姐是虛構人物，分數是遊戲數值；「真實資料」頁的數字都有出處。</p>`;
+    P.innerHTML = `<h1>霞姐的一天</h1><p class="txt">「早晨！我叫霞姐，今年 62 歲，是街道清潔工友。這條街由我負責。今天，請你代我做一天。」</p><p class="txt"><b>五幕故事，每幕二選一，選完再看真實資料。</b><br>放工時，體力和街道整潔度都要有 ${pc(GOAL)} 或以上。</p><div class="row"><button class="big" id="x">開始工作</button></div><p class="fine">霞姐是虛構人物，體力和街道整潔度的百分比是遊戲數值；「真實資料」頁的數字都有出處。</p>`;
     $('x').onclick = () => go(() => { step = 's0'; });
   } else if (step[0] === 's') {
     const A = ACT[n]; meters(R.power, R.street); scene(A.cam, A.art(), A);
@@ -187,7 +190,7 @@ function show() {
     P.querySelectorAll('.c').forEach(b => b.onclick = () => go(() => { pick.push(b.dataset.k); step = 'k' + n; }));
   } else if (step[0] === 'k') {
     const A = ACT[n], c = pick[n], L = R.log[n]; const [cx, cy, cw] = A.cam;
-    scene(A.cam, A.art(c) + [L.p ? [`體力 ${L.p > 0 ? '＋' : '−'}${Math.abs(L.p)}`, L.p > 0] : 0, L.s ? [`街道 −${-L.s}`, 0] : 0].filter(Boolean).map(([t, up], i) => `<text class="pop" x="${cx + cw * .77}" y="${cy + 70 + i * 56}" fill="${up ? '#2f7d4f' : '#c92f24'}">${t}</text>`).join(''), A); meters(...L.was); setTimeout(() => step === 'k' + n && meters(...L.now), 350);
+    scene(A.cam, A.art(c) + [L.p ? [`體力 ${L.p > 0 ? '＋' : '−'}${pc(L.p)}`, L.p > 0] : 0, L.s ? [`街道整潔度 −${pc(L.s)}`, 0] : 0].filter(Boolean).map(([t, up], i) => `<text class="pop" x="${cx + cw * .97}" y="${cy + 70 + i * 56}" fill="${up ? '#2f7d4f' : '#c92f24'}">${t}</text>`).join(''), A); meters(...L.was); setTimeout(() => step === 'k' + n && meters(...L.now), 350);
     L.p < -2 || L.s < -2 ? [220, 165].forEach((f, i) => beep(f, .3, 'square', .03, i * .17)) : beep(392, .25);
     P.innerHTML = `<p class="when">${A.when}</p><h1>${A[c][0]}</h1><p class="txt">${A[c][2]}</p>${delta(L.p, L.s)}<div class="row"><button class="big" id="x">看看真實資料</button><button class="sub" id="bk">返回上一步</button></div>`;
     $('x').onclick = () => go(() => { step = 'f' + n + (INFO[n].ask ? 'q' : ''); }); $('bk').onclick = undo;
@@ -202,17 +205,17 @@ function show() {
     $('x').onclick = () => go(() => { step = more ? 'f' + n + (m + 1) : n < 4 ? 's' + (n + 1) : 'end'; }); $('bk').onclick = undo;
   } else if (step === 'end') {
     meters(R.power, R.street); scene(street, at(1130, 776, 1.25, ha('tired', 'sad')) + (R.street < GOAL ? at(1440, 780, 1, heap) + at(850, 780, 1, TRASH[2]) : ''), { eve: 1 });
-    P.innerHTML = `<h1>放工了：體力 ${R.power}，街道 ${R.street}</h1><p class="txt">今天有 32 種做法。<b>只靠霞姐一個人，沒有一種做法能令兩樣都有 ${GOAL} 分。</b></p><p class="txt"><b>請街坊改變 ${PICK} 個習慣，你會選哪些？</b></p><p class="lg">失去：<i></i>體力<i class="s"></i>街道</p><div class="list">${ACT.map((A, i) => { const L = R.log[i], bars = '<i></i>'.repeat(Math.max(0, -L.p)) + '<i class="s"></i>'.repeat(Math.max(0, -L.s)); return `<button class="r ${habits.includes(DAY[i].id) ? 'on' : ''}" data-h="${DAY[i].id}" aria-pressed="${habits.includes(DAY[i].id)}"><strong>${A.hab}</strong><em>${A.short}</em><span class="bars">${bars}</span></button>`; }).join('')}</div><div class="row"><button class="big" id="x" ${habits.length === PICK ? '' : 'disabled'}>${habits.length === PICK ? '再過這一天' : `還要選 ${PICK - habits.length} 個`}</button><button class="sub" id="bk">返回上一步</button></div>`;
+    P.innerHTML = `<h1>放工了：體力 ${pc(R.power)}，街道整潔度 ${pc(R.street)}</h1><p class="txt">今天有 32 種做法。<b>只靠霞姐一個人，沒有一種做法能令兩樣都有 ${pc(GOAL)}。</b></p><p class="txt"><b>請街坊改變 ${PICK} 個習慣，你會選哪些？</b></p><p class="lg">失去：<i></i>體力<i class="s"></i>街道整潔度（每格 10%）</p><div class="list">${ACT.map((A, i) => { const L = R.log[i], bars = '<i></i>'.repeat(Math.max(0, -L.p)) + '<i class="s"></i>'.repeat(Math.max(0, -L.s)); return `<button class="r ${habits.includes(DAY[i].id) ? 'on' : ''}" data-h="${DAY[i].id}" aria-pressed="${habits.includes(DAY[i].id)}"><strong>${A.hab}</strong><em>${A.short}</em><span class="bars">${bars}</span></button>`; }).join('')}</div><div class="row"><button class="big" id="x" ${habits.length === PICK ? '' : 'disabled'}>${habits.length === PICK ? '再過這一天' : `還要選 ${PICK - habits.length} 個`}</button><button class="sub" id="bk">返回上一步</button></div>`;
     P.querySelectorAll('.r').forEach(b => b.onclick = () => { const h = b.dataset.h, y = P.scrollTop; habits = habits.includes(h) ? habits.filter(x => x !== h) : [...habits, h].slice(-PICK); beep(523, .1); show(); P.scrollTop = y; });
     $('x').onclick = () => go(() => { step = 'after'; }); $('bk').onclick = undo;
   } else {
-    const B = run(pick, habits), f = L => [L.p ? `體力${L.p > 0 ? '＋' : '−'}${Math.abs(L.p)}` : '', L.s ? `街道−${-L.s}` : ''].filter(Boolean).join(' ') || '不失分';
+    const B = run(pick, habits), f = L => [L.p ? `體力${L.p > 0 ? '＋' : '−'}${pc(L.p)}` : '', L.s ? `整潔度−${pc(L.s)}` : ''].filter(Boolean).join(' ') || '沒有損失';
     meters(R.power, R.street); setTimeout(() => step === 'after' && meters(B.power, B.street), 600); const ids = DAY.map(d => d.id), any = ids.some((x, i) => ids.slice(i + 1).some(y => run(pick, [x, y]).ok));
     const who = { soup: ['home', 850], glass: ['home', 850], heat: ['shop', 965], bin: ['walk', 1290], drain: ['walk', 1290] }, seen = {}; habits.forEach(h => { seen[who[h][0]] = who[h][1]; });
     scene(street, Object.keys(seen).map(k => at(seen[k], 772, 1.12, ppl(k, 1), 'fx')).join('') + (habits.includes('heat') ? at(1040, 778, 1.1, chair, 'fx') : '') + at(1130, 778, 1.25, B.ok ? ha('wave') : ha('broom', 'sad')) + (B.street < GOAL ? at(1440, 780, .9, heap) : ''), { eve: 1 });
     B.ok ? [523, 659, 784, 1047].forEach((q, i) => beep(q, .3, 'triangle', .08, .6 + i * .13)) : beep(330, .3);
-    const low = B.power < GOAL && B.street < GOAL ? '兩樣都' : B.power < GOAL ? '體力' : '街道';
-    P.innerHTML = `<h1>${B.ok ? `體力 ${B.power}，街道 ${B.street}，準時放工！` : `體力 ${B.power}，街道 ${B.street}，還差一點`}</h1><p class="txt">${B.ok ? '你的做法一樣，今次不同的是：<b>街坊也出了一分力。</b>' : any ? `${low}未夠 ${GOAL} 分。看看哪一幕失分最多，再請另一位街坊幫忙。` : `${low}未夠 ${GOAL} 分。重新做一天，今次想想：怎樣先照顧好自己？`}</p><div class="list">${ACT.map((A, i) => { const c = habits.includes(DAY[i].id); return `<div class="r ${c ? 'ok' : ''}"><strong>${A.short}</strong>${c ? `<em>${A.hab}</em>` : ''}<span class="ar">${c ? `${f(R.log[i])}<br>→ ${f(B.log[i])}` : f(B.log[i])}</span></div>`; }).join('')}</div>${B.ok ? '<div class="know"><b>想一想</b>今天回家，你可以先改變哪一個習慣？服務日見到工友，你想跟他說甚麼？</div>' : ''}<div class="row">${B.ok ? '<button class="big" id="re">再玩一次</button><button class="sub" id="ch">換兩個習慣</button>' : any ? '<button class="big" id="ch">換兩個習慣</button><button class="sub" id="re">重新做一天</button>' : '<button class="big" id="re">重新做一天</button><button class="sub" id="ch">換兩個習慣</button>'}</div>`;
+    const low = B.power < GOAL && B.street < GOAL ? '兩樣都' : B.power < GOAL ? '體力' : '街道整潔度';
+    P.innerHTML = `<h1>${B.ok ? `體力 ${pc(B.power)}，街道整潔度 ${pc(B.street)}，準時放工！` : `體力 ${pc(B.power)}，街道整潔度 ${pc(B.street)}，還差一點`}</h1><p class="txt">${B.ok ? '你的做法一樣，今次不同的是：<b>街坊也出了一分力。</b>' : any ? `${low}未夠 ${pc(GOAL)}。看看哪一幕失去最多，再請另一位街坊幫忙。` : `${low}未夠 ${pc(GOAL)}。重新做一天，今次想想：怎樣先照顧好自己？`}</p><div class="list">${ACT.map((A, i) => { const c = habits.includes(DAY[i].id); return `<div class="r ${c ? 'ok' : ''}"><strong>${A.short}</strong>${c ? `<em>${A.hab}</em>` : ''}<span class="ar">${c ? `${f(R.log[i])}<br>→ ${f(B.log[i])}` : f(B.log[i])}</span></div>`; }).join('')}</div>${B.ok ? '<div class="know"><b>想一想</b>今天回家，你可以先改變哪一個習慣？服務日見到工友，你想跟他說甚麼？</div>' : ''}<div class="row">${B.ok ? '<button class="big" id="re">再玩一次</button><button class="sub" id="ch">換兩個習慣</button>' : any ? '<button class="big" id="ch">換兩個習慣</button><button class="sub" id="re">重新做一天</button>' : '<button class="big" id="re">重新做一天</button><button class="sub" id="ch">換兩個習慣</button>'}</div>`;
     $('re').onclick = () => { pick = []; habits = []; hist = []; step = 's0'; show(); }; $('ch').onclick = () => { habits = []; step = 'end'; show(); };
   }
 }
