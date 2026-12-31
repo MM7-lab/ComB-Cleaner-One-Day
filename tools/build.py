@@ -11,6 +11,8 @@ cells = json.loads((R / 'tools' / 'cells.json').read_text(encoding='utf8'))
 box = {c['k']: c['box'] for s in cells.values() for c in s['cells']}
 bg = {f.stem[3:]: f for f in sorted(art.glob('bg-*.webp'))}
 top = {f.stem[4:]: f for f in sorted(art.glob('top-*.webp'))}
+kd = {f.stem[5:]: f for f in sorted(art.glob('kind-*.webp'))}
+ph = {f.stem[6:]: f for f in sorted(art.glob('photo-*.webp'))}
 sp = {f.stem: f for f in sorted(art.glob('*.webp')) if f.stem in box}
 obj = lambda d: ','.join(f"'{k}':'{uri(f)}'" for k, f in d.items())
 t = rd('page.html').replace('/*RULES*/', rd('rules.js').strip()).replace('/*ART*/', rd('scene-art.js'))
@@ -19,6 +21,6 @@ have = set()
 for a, b in re.findall(r'U\+([0-9a-fA-F]+)(?:-([0-9a-fA-F]+))?', css): have.update(range(int(a, 16), int(b or a, 16) + 1))
 miss = sorted({c for c in re.sub(r'//.*|/\*.*?\*/|base64,[^)]*', '', t) if ord(c) > 0x2E7F and ord(c) not in have})
 if miss: print('⚠ 字型缺字（要由 Claude 重新出字型）：', ''.join(miss))
-t = t.replace('/*BG*/', obj(bg)).replace('/*TOP*/', obj(top)).replace('/*SP*/', obj(sp)).replace('/*BOX*/', ','.join(f"'{k}':{json.dumps(box[k])}" for k in sp)).replace('/*FONT*/', css)
+t = t.replace('/*KIND*/', obj(kd)).replace('/*PHOTO*/', obj(ph)).replace('/*BG*/', obj(bg)).replace('/*TOP*/', obj(top)).replace('/*SP*/', obj(sp)).replace('/*BOX*/', ','.join(f"'{k}':{json.dumps(box[k])}" for k in sp)).replace('/*FONT*/', css)
 out.write_text(t, encoding='utf8')
 print(f'背景 {len(bg)}/6　人物同物件 {len(sp)}/{len(box)}　檔案 {out.stat().st_size/1e6:.1f} MB')
